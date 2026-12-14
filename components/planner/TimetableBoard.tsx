@@ -1,6 +1,8 @@
 import { forwardRef, ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { ExclamationTriangleIcon } from "@heroicons/react/20/solid";
 import { toBoardBlocks } from "lib/board";
+import { findCampusMoves } from "lib/campus";
 import { useI18n } from "lib/i18n";
 import { formatMinutes, getPeriodStart } from "lib/periods";
 import {
@@ -48,6 +50,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
     const { t, dayName } = useI18n();
     const periods = getPeriodsToDisplay(completeSchedule);
     const blocks = toBoardBlocks(completeSchedule);
+    const campusMoves = findCampusMoves(completeSchedule);
 
     // Narrow boards (phones, the 1280px layout) show course codes, not names.
     const gridRef = useRef<HTMLDivElement>(null);
@@ -173,12 +176,33 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                     ].join("\n")
                   : undefined;
 
+              // Arrivals from another campus with no time to get there.
+              const arrivals = campusMoves.filter(
+                ({ to }) =>
+                  to.classObject == classObject &&
+                  block.start <= to.start &&
+                  to.start <= block.end
+              );
+
               return segments.map((segment, index) => {
                 const isFirst = index == 0;
                 const isLast = index == segments.length - 1;
                 const onlyDates =
                   segment.dateRange &&
                   t("board.onlyDates", { dates: segment.dateRange });
+                const moves = arrivals.filter(
+                  ({ to }) =>
+                    segment.start <= to.start && to.start <= segment.end
+                );
+                const moveText = moves
+                  .map(({ from, breakMinutes }) =>
+                    t("campus.badge", {
+                      room: from.location,
+                      campus: t(`campus.${from.campus}`),
+                      minutes: breakMinutes,
+                    })
+                  )
+                  .join("\n");
                 return (
                   <div
                     key={`${key}-${index}`}
@@ -194,7 +218,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                     }
                     className={`${
                       isFull ? "" : "flip-in "
-                    }flex flex-col gap-0.5 overflow-hidden text-ink ${
+                    }relative flex flex-col gap-0.5 overflow-hidden text-ink ${
                       showCodes ? "px-0.5" : "px-1.5"
                     } ${isFirst ? "pt-1" : "pt-0.5"} ${
                       isLast ? "pb-1" : "pb-0.5"
@@ -219,6 +243,17 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                         : { marginLeft: 1, marginRight: 1 }),
                     }}
                   >
+                    {moveText && (
+                      <span
+                        title={moveText}
+                        className="absolute right-0.5 top-0.5 bg-white/90 p-px text-soldout"
+                      >
+                        <ExclamationTriangleIcon
+                          className="h-3.5 w-3.5"
+                          aria-label={moveText}
+                        />
+                      </span>
+                    )}
                     {!segment.isMain ? (
                       !showCodes &&
                       onlyDates && (

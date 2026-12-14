@@ -6,6 +6,7 @@ import { ClassID, Schedule, SERIAL_DATE } from "./schedule";
 export interface ScheduleSettings {
   noAdjacent: boolean;
   minFreeDays: number;
+  avoidCampusMove: boolean;
 }
 
 export interface Workspace {
@@ -26,6 +27,7 @@ interface WorkspaceFile {
 export const DEFAULT_SETTINGS: ScheduleSettings = {
   noAdjacent: false,
   minFreeDays: 0,
+  avoidCampusMove: false,
 };
 
 export type WorkspaceErrorCode = "notJson" | "notWorkspace" | "invalid";
@@ -170,6 +172,10 @@ export function parseWorkspace(text: string): Workspace {
     minFreeDays: Number.isInteger(file.settings?.minFreeDays)
       ? Math.max(0, Math.min(6, file.settings.minFreeDays))
       : DEFAULT_SETTINGS.minFreeDays,
+    avoidCampusMove:
+      typeof file.settings?.avoidCampusMove == "boolean"
+        ? file.settings.avoidCampusMove
+        : DEFAULT_SETTINGS.avoidCampusMove,
   };
 
   return {

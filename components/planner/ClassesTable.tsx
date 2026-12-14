@@ -8,6 +8,7 @@ import {
 } from "lib/courseAndClassUtils";
 import { MessageKey, useI18n } from "lib/i18n";
 import Tooltip from "../Tooltip";
+import RoomTag from "./RoomTag";
 import { usePlanner } from "./PlannerProvider";
 
 // Only what matters for picking a class, as in the original IUGen, plus the
@@ -125,7 +126,11 @@ const ClassRow = ({ classObject }: { classObject: ClassObject }) => {
         <Lines values={classObject.lecturer} />
       </td>
       <td className={cell}>
-        <Lines values={classObject.location} />
+        {classObject.location.map((room, index) => (
+          <span key={index} className="block">
+            <RoomTag room={room} />
+          </span>
+        ))}
       </td>
       <td className="py-1 pr-1 text-right align-top">
         <DeleteButton

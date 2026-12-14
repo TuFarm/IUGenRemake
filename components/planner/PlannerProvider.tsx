@@ -27,7 +27,12 @@ import {
 } from "lib/courseAndClassUtils";
 import { datedFileName, downloadText } from "lib/download";
 import { errorMessage, Message } from "lib/i18n";
-import { generateSchedule, mapColor, Schedule } from "lib/schedule";
+import {
+  generateSchedule,
+  mapColor,
+  MAX_SCHEDULES,
+  Schedule,
+} from "lib/schedule";
 import { browserDetection } from "lib/utils";
 import {
   DEFAULT_SETTINGS,
@@ -162,7 +167,9 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
       generateSchedule(
         deferredCoursesMap,
         settings.noAdjacent,
-        settings.minFreeDays
+        settings.minFreeDays,
+        MAX_SCHEDULES,
+        settings.avoidCampusMove
       ),
     [deferredCoursesMap, settings]
   );

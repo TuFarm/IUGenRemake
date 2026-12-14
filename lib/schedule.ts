@@ -1,6 +1,7 @@
 import { COURSE_COLORS } from "./colors";
 import { ClassObject, CoursesMap } from "./classInput";
 import { getActiveClasses } from "./courseAndClassUtils";
+import { isCampusChange, isTightBreak } from "./campus";
 
 export interface ClassID {
   courseKey: string;
@@ -12,6 +13,7 @@ interface CheckClassCollisionParams {
   schedule: Schedule;
   noAdjacent: boolean;
   minFreeDays: number;
+  avoidCampusMove?: boolean;
 }
 
 export type Schedule = ClassID[];
@@ -77,6 +79,7 @@ export function _checkClassCollision({
   schedule,
   noAdjacent,
   minFreeDays,
+  avoidCampusMove = false,
 }: CheckClassCollisionParams) {
   const sessions: Session[] = [];
 
@@ -108,6 +111,8 @@ export function _checkClassCollision({
 
       // 2 adjacent subjects and 3 adjacent subjects
       if (noAdjacent && (a.end == b.start || b.end == a.start)) return false;
+
+      if (avoidCampusMove && _isCampusMove(a, b)) return false;
     }
   }
 
@@ -130,6 +135,7 @@ interface Session {
   classObject: ClassObject;
   start: number; // serialized period, see _serializeClassTime()
   end: number;
+  location: string;
   from: number; // first and last day of the session's date range
   to: number;
 }
@@ -147,8 +153,21 @@ export function _parseDateRange(dateRange?: string): [number, number] {
 function _toSessions(classObject: ClassObject): Session[] {
   return _serializeClassTime(classObject).map(([start, end], index) => {
     const [from, to] = _parseDateRange(classObject.dateRanges?.[index]);
-    return { classObject, start, end, from, to };
+    const location = classObject.location[index] ?? "";
+    return { classObject, start, end, location, from, to };
   });
+}
+
+// One session ends right before the other starts, on another campus.
+function _isCampusMove(a: Session, b: Session) {
+  const [first, second] = a.start <= b.start ? [a, b] : [b, a];
+  const day = ~~(first.start / PERIODS_PER_DAY);
+  if (day != ~~(second.start / PERIODS_PER_DAY)) return false;
+  const dayStart = day * PERIODS_PER_DAY;
+  return (
+    isTightBreak(first.end - dayStart, second.start - dayStart + 1) &&
+    isCampusChange(first.location, second.location)
+  );
 }
 
 // Stop early so many checked classes can't freeze the page.
@@ -158,7 +177,8 @@ export function generateSchedule(
   coursesMap: CoursesMap,
   noAdjacent: boolean = true,
   minFreeDays: number = 1,
-  maxSchedules: number = MAX_SCHEDULES
+  maxSchedules: number = MAX_SCHEDULES,
+  avoidCampusMove: boolean = false
 ) {
   const courses: { courseKey: string; classKeys: string[] }[] = [];
   coursesMap.forEach((courseObject, courseKey) => {
@@ -182,7 +202,13 @@ export function generateSchedule(
       if (isTruncated) return;
       const schedule: Schedule = [{ courseKey, classKey }, ...partialSchedule];
       if (
-        _checkClassCollision({ coursesMap, schedule, noAdjacent, minFreeDays })
+        _checkClassCollision({
+          coursesMap,
+          schedule,
+          noAdjacent,
+          minFreeDays,
+          avoidCampusMove,
+        })
       ) {
         search(level - 1, schedule);
       }
