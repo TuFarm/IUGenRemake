@@ -1,4 +1,4 @@
-import { ClassObject, CoursesMap } from "./classInput";
+import { ClassObject, CoursesMap, _repairGluedDateRanges } from "./classInput";
 import { ClassID, Schedule, SERIAL_DATE } from "./schedule";
 
 // Everything needed to continue planning later, e.g. after lecturers are
@@ -94,7 +94,7 @@ function toClassObject(value: any, courseID: string): ClassObject {
   if (!isValid)
     throw new WorkspaceError("invalid", `Invalid class in course ${courseID}`);
 
-  return {
+  return _repairGluedDateRanges({
     id: value.id,
     courseID,
     courseName: value.courseName,
@@ -114,7 +114,7 @@ function toClassObject(value: any, courseID: string): ClassObject {
     paidCredits: value.paidCredits,
     labMark: value.labMark,
     isActive: value.isActive,
-  };
+  });
 }
 
 export function parseWorkspace(text: string): Workspace {

@@ -189,8 +189,45 @@ function _splitDataChromium11to17(classData: string[]) {
     throw new Error("Failed to match: Missing columns");
 
   const groupedClump = classInfoClump.replaceAll(/(\*___)+/g, "* ");
-  const parsedClassInfo = groupedClump.split(/[ "]+/);
+  const parsedClassInfo = groupedClump
+    .split(/[ "]+/)
+    .flatMap(_splitGluedDateRanges);
   return classData.concat(parsedClassInfo);
+}
+
+const DATE_RANGE = /^\d{1,2}\/\d{1,2}\/\d{4}--\d{1,2}\/\d{1,2}\/\d{4}$/;
+
+// Classes saved before the date ranges were split off carry them as extra
+// rooms or lecturers; move them back to dateRanges.
+export function _repairGluedDateRanges(classObject: ClassObject): ClassObject {
+  const sessions = classObject.date.length;
+  for (const key of ["location", "lecturer"] as const) {
+    const values = classObject[key];
+    const extra = values.slice(sessions);
+    if (values.length == sessions * 2 && extra.every((v) => DATE_RANGE.test(v)))
+      return {
+        ...classObject,
+        [key]: values.slice(0, sessions),
+        dateRanges: extra,
+      };
+  }
+  return classObject;
+}
+
+// A blank lecturer cell leaves a wide gap that reads as a session separator,
+// gluing the TG học dates onto the rooms: "A1.402___24/05/2027--30/05/2027".
+function _splitGluedDateRanges(token: string) {
+  const values = token.split(/___/);
+  const firstDate = values.findIndex((value) => DATE_RANGE.test(value));
+  if (
+    firstDate <= 0 ||
+    !values.slice(firstDate).every((v) => DATE_RANGE.test(v))
+  )
+    return [token];
+  return [
+    values.slice(0, firstDate).join("___"),
+    values.slice(firstDate).join("___"),
+  ];
 }
 
 export function _fillOptionalFields(classData: string[]) {
@@ -400,7 +437,7 @@ export function decompressCoursesStr(
           classObject.periodsCount.some(isNaN)
         )
           throw new Error("Failed to parse: The given URL is invalid.");
-        classesMap.set(classId, classObject);
+        classesMap.set(classId, _repairGluedDateRanges(classObject));
       }
     }
   } catch (e) {

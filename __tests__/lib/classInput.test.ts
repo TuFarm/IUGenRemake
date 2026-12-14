@@ -6,6 +6,7 @@ import {
   parseClassInput,
   parseClassInputWithStats,
   _fillOptionalFields,
+  _repairGluedDateRanges,
   _mapCoursesChromium,
   _mapCoursesFirefox,
   _toClassObject,
@@ -70,7 +71,67 @@ describe("_mapCoursesFirefox()", () => {
   });
 });
 
+describe("_repairGluedDateRanges()", () => {
+  it("should move date ranges saved as rooms back to dateRanges", function () {
+    const repaired = _repairGluedDateRanges({
+      id: "IT091IU0201",
+      courseID: "IT091IU",
+      courseName: "Computer Networks",
+      date: ["Tue", "Wed"],
+      startPeriod: [7, 1],
+      periodsCount: [2, 5],
+      location: [
+        "LA1.302",
+        "A1.402",
+        "24/05/2027--30/05/2027",
+        "25/01/2027--23/05/2027",
+      ],
+      lecturer: ["-", "-"],
+      dateRanges: ["-", "-"],
+      isActive: true,
+    });
+    expect(repaired.location).toEqual(["LA1.302", "A1.402"]);
+    expect(repaired.dateRanges).toEqual([
+      "24/05/2027--30/05/2027",
+      "25/01/2027--23/05/2027",
+    ]);
+  });
+});
+
 describe("_mapCoursesChromium()", () => {
+  it("should split date ranges glued to rooms when the lecturer is blank", function () {
+    const parseData = [
+      "IT091IU",
+      "IT091IU",
+      "Computer Networks",
+      "02",
+      "01",
+      "4",
+      "4",
+      "ITIT24IU41",
+      "65",
+      "57",
+      "*___Ba___Ba___Tư___Tư 7___7___1___1 2___4___5___4 LA1.302___LA1.302___A1.402___A1.402___24/05/2027--30/05/2027___01/03/2027--23/05/2027___24/05/2027--30/05/2027___25/01/2027--23/05/2027",
+    ];
+    const classObject = _mapCoursesChromium(parseData)
+      .get("IT091IU")
+      ?.classesMap.get("IT091IU0201");
+
+    expect(classObject?.location).toEqual([
+      "LA1.302",
+      "LA1.302",
+      "A1.402",
+      "A1.402",
+    ]);
+    expect(classObject?.lecturer).toEqual(["-", "-", "-", "-"]);
+    expect(classObject?.dateRanges).toEqual([
+      "24/05/2027--30/05/2027",
+      "01/03/2027--23/05/2027",
+      "24/05/2027--30/05/2027",
+      "25/01/2027--23/05/2027",
+    ]);
+  });
+
   it("should return courses Map with respective course ID", function () {
     const parseData = [
       "IT134IU",
