@@ -11,7 +11,7 @@ import {
 } from "lib/schedule";
 import Tooltip from "../Tooltip";
 import { sameSchedule, usePlanner } from "./PlannerProvider";
-import { getPeriodsToDisplay } from "./TimetableBoard";
+import { getPeriodsToDisplay, PARTIAL_HATCH } from "./TimetableBoard";
 
 const PER_PAGE = 24;
 
@@ -69,22 +69,26 @@ const MiniBoard = memo(function MiniBoard({
         }}
         aria-hidden="true"
       >
-        {toBoardBlocks(completeSchedule).map(
-          ({ key, color, weekDate, start, end, lane, lanes }) => (
-            <span
-              key={key}
-              className="absolute"
-              style={{
-                background: color,
-                left: `calc(${
-                  (SERIAL_DATE.get(weekDate) ?? 0) / 7
-                } * 100% + ${lane} * 100% / ${7 * lanes} + 1px)`,
-                width: `calc(100% / ${7 * lanes} - 2px)`,
-                top: `${((start - 1) / periods) * 100}%`,
-                height: `${((end - start + 1) / periods) * 100}%`,
-              }}
-            />
-          )
+        {toBoardBlocks(completeSchedule).flatMap(
+          ({ key, color, weekDate, segments, lane, lanes }) =>
+            segments.map((segment, index) => (
+              <span
+                key={`${key}-${index}`}
+                className="absolute"
+                style={{
+                  backgroundColor: color,
+                  backgroundImage: segment.isMain ? undefined : PARTIAL_HATCH,
+                  left: `calc(${
+                    (SERIAL_DATE.get(weekDate) ?? 0) / 7
+                  } * 100% + ${lane} * 100% / ${7 * lanes} + 1px)`,
+                  width: `calc(100% / ${7 * lanes} - 2px)`,
+                  top: `${((segment.start - 1) / periods) * 100}%`,
+                  height: `${
+                    ((segment.end - segment.start + 1) / periods) * 100
+                  }%`,
+                }}
+              />
+            ))
         )}
       </span>
     </button>

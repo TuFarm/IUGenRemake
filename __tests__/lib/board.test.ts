@@ -31,11 +31,23 @@ const webApp = classObject({
   ],
 });
 
+// BA256IU 02: Fri 7-11 for one week, Fri 7-10 the weeks before.
+const workshop = classObject({
+  id: "BA256IU02",
+  courseID: "BA256IU",
+  date: ["Fri", "Fri"],
+  startPeriod: [7, 7],
+  periodsCount: [5, 4],
+  location: ["A2.601", "A2.601"],
+  lecturer: ["-", "-"],
+  dateRanges: ["26/04/2027--02/05/2027", "25/01/2027--25/04/2027"],
+});
+
 const schedule = (...classes: ClassObject[]): CompleteSchedule =>
   classes.map((c) => ({ classObject: c, color: "#fff" }));
 
 describe("toBoardBlocks", () => {
-  it("merges sessions of one class on the same day in different weeks", () => {
+  it("draws the weekly periods solid and the one-week period apart", () => {
     const blocks = toBoardBlocks(schedule(webApp));
     expect(blocks).toHaveLength(2);
 
@@ -46,14 +58,28 @@ describe("toBoardBlocks", () => {
       location: "LA1.608",
       lecturer: "",
       lanes: 1,
-      parts: [
+      segments: [
+        { start: 1, end: 4, isMain: true, dateRange: undefined },
+        { start: 5, end: 5, isMain: false, dateRange: "17/05–23/05" },
+      ],
+      sessions: [
         { start: 1, end: 4, dateRange: "01/03–16/05" },
         { start: 1, end: 5, dateRange: "17/05–23/05" },
       ],
     });
 
     const mon = blocks.find((block) => block.weekDate == "Mon")!;
-    expect(mon).toMatchObject({ start: 1, end: 3, lanes: 1, parts: [] });
+    expect(mon.segments).toStrictEqual([
+      { start: 1, end: 3, isMain: true, dateRange: undefined },
+    ]);
+  });
+
+  it("handles Workshop 1, whose longer week comes first on Edusoft", () => {
+    const [fri] = toBoardBlocks(schedule(workshop));
+    expect(fri.segments).toStrictEqual([
+      { start: 7, end: 10, isMain: true, dateRange: undefined },
+      { start: 11, end: 11, isMain: false, dateRange: "26/04–02/05" },
+    ]);
   });
 
   it("keeps separate sessions that don't share periods", () => {
@@ -91,10 +117,10 @@ describe("toBoardBlocks", () => {
     });
     const blocks = toBoardBlocks(schedule(first, second));
     expect(
-      blocks.map(({ lane, lanes, parts }) => [lane, lanes, parts])
+      blocks.map(({ lane, lanes, dateRange }) => [lane, lanes, dateRange])
     ).toStrictEqual([
-      [0, 2, [{ start: 1, end: 3, dateRange: "25/01–14/03" }]],
-      [1, 2, [{ start: 2, end: 4, dateRange: "15/03–30/05" }]],
+      [0, 2, "25/01–14/03"],
+      [1, 2, "15/03–30/05"],
     ]);
   });
 });

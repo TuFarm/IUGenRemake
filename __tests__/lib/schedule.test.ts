@@ -147,6 +147,45 @@ describe("Schedule Generator", () => {
         });
       }).toThrowError(/^Invalid ClassObject reference:/);
     });
+
+    it("should never let a class clash with itself", function () {
+      const selfMap: CoursesMap = new Map([
+        [
+          "IT093IU",
+          {
+            id: "IT093IU",
+            name: "Web Application Development",
+            classesMap: new Map([
+              [
+                // Wed 1-4 and Wed 1-5 without date ranges, as in old saves,
+                // and a Mon lecture right before its own lab.
+                "IT093IU0202",
+                {
+                  id: "IT093IU0202",
+                  courseID: "IT093IU",
+                  courseName: "Web Application Development",
+                  date: ["Wed", "Wed", "Mon", "Mon"],
+                  startPeriod: [1, 1, 1, 4],
+                  periodsCount: [5, 4, 3, 3],
+                  location: ["LA1.608", "LA1.608", "A2.507", "LA1.608"],
+                  lecturer: ["-", "-", "-", "-"],
+                  isActive: true,
+                },
+              ],
+            ]),
+          },
+        ],
+      ]);
+
+      expect(
+        _checkClassCollision({
+          coursesMap: selfMap,
+          schedule: [{ courseKey: "IT093IU", classKey: "IT093IU0202" }],
+          noAdjacent: true,
+          minFreeDays: 0,
+        })
+      ).toBe(true);
+    });
   });
 
   describe("generateSchedule()", () => {

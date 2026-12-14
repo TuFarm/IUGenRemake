@@ -188,7 +188,11 @@ function _splitDataChromium11to17(classData: string[]) {
   if (classInfoClump == undefined)
     throw new Error("Failed to match: Missing columns");
 
-  const groupedClump = classInfoClump.replaceAll(/(\*___)+/g, "* ");
+  // A TH column blank in every session leaves only a separator before the
+  // week dates: "___Sáu___Sáu".
+  const groupedClump = classInfoClump
+    .replaceAll(/(\*___)+/g, "* ")
+    .replace(/^(___)+/, "");
   const parsedClassInfo = groupedClump
     .split(/[ "]+/)
     .flatMap(_splitGluedDateRanges);

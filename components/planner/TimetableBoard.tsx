@@ -16,6 +16,10 @@ const WEEK: WeekDate[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const isBreakAfter = (period: number) =>
   period == 3 || period == 6 || period == 9;
 
+// Periods held only in some weeks of a class are hatched over its colour.
+export const PARTIAL_HATCH =
+  "repeating-linear-gradient(135deg, rgba(255,255,255,0.65) 0 4px, transparent 4px 9px)";
+
 // Below this board width a course name no longer fits a day column.
 const COMPACT_WIDTH = 460;
 
@@ -138,79 +142,126 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
               );
             })}
 
-            {blocks.map(
-              ({
+            {blocks.flatMap((block) => {
+              const {
                 key,
                 classObject,
                 color,
                 weekDate,
-                start,
-                end,
                 location,
                 lecturer,
-                parts,
+                segments,
+                sessions,
+                dateRange,
                 lane,
                 lanes,
-              }) => (
-                <div
-                  key={key}
-                  role="cell"
-                  className={`${
-                    isFull ? "" : "flip-in "
-                  }m-px flex flex-col gap-0.5 self-stretch overflow-hidden py-1 text-ink ${
-                    showCodes ? "px-0.5" : "px-1.5"
-                  }`}
-                  style={{
-                    background: color,
-                    gridColumn: (SERIAL_DATE.get(weekDate) ?? 0) + 2,
-                    gridRow: `${start + 1} / span ${end - start + 1}`,
-                    ...(lanes > 1 && {
-                      justifySelf: "start",
-                      width: `calc(100% / ${lanes} - 2px)`,
-                      marginLeft: `calc(100% / ${lanes} * ${lane} + 1px)`,
-                    }),
-                  }}
-                >
-                  {showCodes ? (
-                    <span className="text-[0.66rem] font-bold leading-tight">
-                      {classObject.courseID}
-                    </span>
-                  ) : (
-                    // IU course names are English: hyphenate them as English.
-                    <span
-                      lang="en"
-                      className="overflow-hidden text-[0.8rem] font-bold leading-[1.15] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
-                    >
-                      {classObject.courseName}
-                    </span>
-                  )}
-                  {!showCodes && location && (
-                    <span className="text-[0.72rem] font-semibold leading-tight">
-                      {location}
-                    </span>
-                  )}
-                  {!showCodes && lecturer && (
-                    <span className="text-[0.72rem] leading-tight">
-                      {lecturer}
-                    </span>
-                  )}
-                  {!showCodes &&
-                    parts.map((part, index) => (
-                      <span
-                        key={index}
-                        className="tabular text-[0.68rem] leading-tight"
-                      >
-                        {part.dateRange}
-                        {parts.length > 1 &&
-                          ` · ${t("board.periodRange", {
-                            start: part.start,
-                            end: part.end,
-                          })}`}
-                      </span>
-                    ))}
-                </div>
-              )
-            )}
+              } = block;
+              // Every session of a merged block, one per line, on hover.
+              const detail =
+                sessions.length > 1
+                  ? [
+                      classObject.courseName,
+                      ...sessions.map(
+                        (session) =>
+                          `${dayName(weekDate)}, ${t("board.periodRange", {
+                            start: session.start,
+                            end: session.end,
+                          })}${
+                            session.dateRange ? `: ${session.dateRange}` : ""
+                          }${session.location ? ` · ${session.location}` : ""}`
+                      ),
+                    ].join("\n")
+                  : undefined;
+
+              return segments.map((segment, index) => {
+                const isFirst = index == 0;
+                const isLast = index == segments.length - 1;
+                const onlyDates =
+                  segment.dateRange &&
+                  t("board.onlyDates", { dates: segment.dateRange });
+                return (
+                  <div
+                    key={`${key}-${index}`}
+                    role="cell"
+                    title={detail}
+                    aria-label={
+                      segment.isMain
+                        ? undefined
+                        : `${classObject.courseName}, ${t("board.periodRange", {
+                            start: segment.start,
+                            end: segment.end,
+                          })}${onlyDates ? `, ${onlyDates}` : ""}`
+                    }
+                    className={`${
+                      isFull ? "" : "flip-in "
+                    }flex flex-col gap-0.5 overflow-hidden text-ink ${
+                      showCodes ? "px-0.5" : "px-1.5"
+                    } ${isFirst ? "pt-1" : "pt-0.5"} ${
+                      isLast ? "pb-1" : "pb-0.5"
+                    }`}
+                    style={{
+                      backgroundColor: color,
+                      backgroundImage: segment.isMain
+                        ? undefined
+                        : PARTIAL_HATCH,
+                      gridColumn: (SERIAL_DATE.get(weekDate) ?? 0) + 2,
+                      gridRow: `${segment.start + 1} / span ${
+                        segment.end - segment.start + 1
+                      }`,
+                      marginTop: isFirst ? 1 : 0,
+                      marginBottom: isLast ? 1 : 0,
+                      ...(lanes > 1
+                        ? {
+                            justifySelf: "start",
+                            width: `calc(100% / ${lanes} - 2px)`,
+                            marginLeft: `calc(100% / ${lanes} * ${lane} + 1px)`,
+                          }
+                        : { marginLeft: 1, marginRight: 1 }),
+                    }}
+                  >
+                    {!segment.isMain ? (
+                      !showCodes &&
+                      onlyDates && (
+                        <span className="tabular text-[0.68rem] font-bold leading-tight">
+                          {onlyDates}
+                        </span>
+                      )
+                    ) : (
+                      <>
+                        {showCodes ? (
+                          <span className="text-[0.66rem] font-bold leading-tight">
+                            {classObject.courseID}
+                          </span>
+                        ) : (
+                          // IU course names are English: hyphenate them as English.
+                          <span
+                            lang="en"
+                            className="overflow-hidden text-[0.8rem] font-bold leading-[1.15] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
+                          >
+                            {classObject.courseName}
+                          </span>
+                        )}
+                        {!showCodes && location && (
+                          <span className="text-[0.72rem] font-semibold leading-tight">
+                            {location}
+                          </span>
+                        )}
+                        {!showCodes && lecturer && (
+                          <span className="text-[0.72rem] leading-tight">
+                            {lecturer}
+                          </span>
+                        )}
+                        {!showCodes && dateRange && (
+                          <span className="tabular text-[0.68rem] leading-tight">
+                            {dateRange}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+              });
+            })}
           </div>
         </div>
       </div>

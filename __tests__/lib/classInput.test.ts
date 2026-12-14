@@ -787,3 +787,46 @@ describe("parseClassInput() - real Edusoft copy (2027 layout)", () => {
     expect(coursesMap.get("PE018IU")?.classesMap.size).toBe(6);
   });
 });
+
+describe("parseClassInput() - blank TH column (Workshop 1)", () => {
+  // Every session has an empty TH cell, so no "*" leads the week dates.
+  const row = (group: string, remaining: string, cells: string) =>
+    `BA256IU\tBA256IU\t Workshop 1\t${group}\t\t3\t0\tBABA25IU02\t35\t${remaining}\t\n${cells}`;
+  const edusoftCopy = [
+    row(
+      "02",
+      "Hết",
+      " \nSáu\n \nSáu\n7\n \n7\n5\n \n4\nA2.601\n \nA2.601\n \n26/04/2027--02/05/2027\n \n25/01/2027--25/04/2027"
+    ),
+    row(
+      "04",
+      "51",
+      " \nBảy\n \nBảy\n7\n \n7\n4\n \n5\nA2.601\n \nA2.601\n \n25/01/2027--25/04/2027\n \n26/04/2027--02/05/2027"
+    ),
+  ].join("\n\t");
+
+  it.each(["chromium", "firefox"] as const)(
+    "should read the week dates and date ranges (%s)",
+    (browser) => {
+      const classesMap = parseClassInput(edusoftCopy, browser).get(
+        "BA256IU"
+      )?.classesMap;
+
+      expect(classesMap?.get("BA256IU02")).toMatchObject({
+        date: ["Fri", "Fri"],
+        startPeriod: [7, 7],
+        periodsCount: [5, 4],
+        location: ["A2.601", "A2.601"],
+        lecturer: ["-", "-"],
+        dateRanges: ["26/04/2027--02/05/2027", "25/01/2027--25/04/2027"],
+        remaining: "Hết",
+        labMark: "",
+      });
+      expect(classesMap?.get("BA256IU04")).toMatchObject({
+        date: ["Sat", "Sat"],
+        periodsCount: [4, 5],
+        remaining: "51",
+      });
+    }
+  );
+});

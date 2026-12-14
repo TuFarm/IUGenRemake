@@ -87,6 +87,7 @@ const vi = {
     "Không có buổi nào có TG học để xuất lịch. Hãy dán lại bảng từ Edusoft.",
   "board.period": "Tiết",
   "board.periodRange": "tiết {start}–{end}",
+  "board.onlyDates": "chỉ {dates}",
 
   "import.title": "Nhập {file}",
   "import.body":
@@ -251,7 +252,8 @@ const en: Record<MessageKey, string> = {
   "board.icsNone":
     "No session has dates to export. Paste the table from Edusoft again.",
   "board.period": "Period",
-  "board.periodRange": "P{start}–{end}",
+  "board.periodRange": "periods {start}–{end}",
+  "board.onlyDates": "only {dates}",
 
   "import.title": "Import {file}",
   "import.body":

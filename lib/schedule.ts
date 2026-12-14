@@ -97,6 +97,9 @@ export function _checkClassCollision({
     for (let j = i + 1; j < sessions.length; j++) {
       const a = sessions[i];
       const b = sessions[j];
+      // A class never clashes with itself, e.g. Wed 1-4 until 16/05 and
+      // Wed 1-5 the week after, or a lecture right before its own lab.
+      if (a.classObject == b.classObject) continue;
       // Sessions in different parts of the semester never meet.
       if (a.from > b.to || b.from > a.to) continue;
 
@@ -124,6 +127,7 @@ export function _checkClassCollision({
 }
 
 interface Session {
+  classObject: ClassObject;
   start: number; // serialized period, see _serializeClassTime()
   end: number;
   from: number; // first and last day of the session's date range
@@ -143,7 +147,7 @@ export function _parseDateRange(dateRange?: string): [number, number] {
 function _toSessions(classObject: ClassObject): Session[] {
   return _serializeClassTime(classObject).map(([start, end], index) => {
     const [from, to] = _parseDateRange(classObject.dateRanges?.[index]);
-    return { start, end, from, to };
+    return { classObject, start, end, from, to };
   });
 }
 
