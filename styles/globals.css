@@ -5,10 +5,10 @@
 @layer base {
   html {
     overflow-y: scroll;
-    background: #eef2f7;
-    color: #0f1b33;
+    background: #F1F4FA;
+    color: #161A40;
     -webkit-font-smoothing: antialiased;
-    scrollbar-color: #b8c4d8 #eef2f7;
+    scrollbar-color: #B9BFDA #F1F4FA;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -18,8 +18,8 @@
   }
 
   ::selection {
-    background: #f2c230;
-    color: #0f1b33;
+    background: #29ABE2;
+    color: #161A40;
   }
 
   ::-webkit-scrollbar {
@@ -27,21 +27,21 @@
     height: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: #eef2f7;
+    background: #F1F4FA;
   }
   ::-webkit-scrollbar-thumb {
-    background: #b8c4d8;
-    border: 3px solid #eef2f7;
+    background: #B9BFDA;
+    border: 3px solid #F1F4FA;
   }
 
   :focus-visible {
-    outline: 2px solid #f2c230;
+    outline: 2px solid #29ABE2;
     outline-offset: 2px;
   }
 
   input,
   textarea {
-    caret-color: #0a3a82;
+    caret-color: #2E3192;
   }
 
   a {

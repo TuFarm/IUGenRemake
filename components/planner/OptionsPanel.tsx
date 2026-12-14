@@ -62,7 +62,7 @@ const MiniBoard = memo(function MiniBoard({
         className="relative mt-1 block h-16 bg-paper"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, #DCE3EE 1px, transparent 1px)",
+            "linear-gradient(90deg, #DCE0EF 1px, transparent 1px)",
           backgroundSize: "calc(100% / 7) 100%",
         }}
         aria-hidden="true"

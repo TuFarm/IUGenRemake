@@ -1,5 +1,5 @@
 // One flat colour per course, readable with ink text on both the white table
-// and the blue board. Signal yellow is reserved for headings and selection.
+// and the blue board. IU cyan (signal) is reserved for headings and selection.
 export const COURSE_COLORS = [
   "#7FB3F5",
   "#F59A8E",

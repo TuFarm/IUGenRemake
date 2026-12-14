@@ -6,7 +6,7 @@ class MyDocument extends Document {
       <Html lang="vi">
         <Head>
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-          <meta name="theme-color" content="#0A3A82" />
+          <meta name="theme-color" content="#2E3192" />
         </Head>
         <body>
           <Main />

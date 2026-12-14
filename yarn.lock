@@ -507,15 +507,10 @@
     minimatch "^3.1.2"
     strip-json-comments "^3.1.1"
 
-"@fontsource/barlow-semi-condensed@5.0.8":
+"@fontsource/nunito@5.0.8":
   version "5.0.8"
-  resolved "https://registry.yarnpkg.com/@fontsource/barlow-semi-condensed/-/barlow-semi-condensed-5.0.8.tgz#975913b0ab69f66ea390550fc3532c968c26b0f7"
-  integrity sha512-kGNJyPArV7nrE1s8fkC6GSbocpXbvUOp6FNghlgIyjdCt6or2k8WsaH7nRu7Lzx74SAsmwHWC8ye/8Ji8czD+w==
-
-"@fontsource/be-vietnam-pro@5.0.8":
-  version "5.0.8"
-  resolved "https://registry.yarnpkg.com/@fontsource/be-vietnam-pro/-/be-vietnam-pro-5.0.8.tgz#62db939c59cfc19a9772d8bdb1d98facd91f5f35"
-  integrity sha512-SHH6pPOMiMZyoBXU4dxg6ODysB0BadVC5Pbg/KY8m7+WEITIthyzEfZYbJf9k/EvilP7qw6k6ETXTUmE5Du+TA==
+  resolved "https://registry.yarnpkg.com/@fontsource/nunito/-/nunito-5.0.8.tgz#66011e636be1e1efcff9201fc96cac586bac571d"
+  integrity sha512-Sb5uROR+aiS6T0CshbDAkjHmLXyWkWXCkDnx4K8fbRFPfmLpw6vKCu4iwb0+RuJDX519o98H/Qouk6p1umkFEQ==
 
 "@headlessui/react@^1.6.6":
   version "1.6.6"

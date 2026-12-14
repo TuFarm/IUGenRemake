@@ -9,24 +9,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Enamel station board in IU blue
+        // IU logo indigo
         enamel: {
-          DEFAULT: "#0A3A82",
-          deep: "#072C63",
-          line: "#2B5296",
-          soft: "#3E64A6",
-          muted: "#9FB4DA",
-          frost: "#C9D6EE",
+          DEFAULT: "#2E3192",
+          deep: "#22256F",
+          line: "#4347A8",
+          soft: "#5A5EBD",
+          muted: "#B0B2E2",
+          frost: "#D6D7F1",
         },
-        signal: { DEFAULT: "#F2C230", deep: "#B88A00" },
-        paper: { DEFAULT: "#EEF2F7", raised: "#F6F8FB" },
-        ink: { DEFAULT: "#0F1B33", soft: "#4A5A78", faint: "#5B6982" },
-        hairline: { DEFAULT: "#DCE3EE", strong: "#B8C4D8" },
+        // Light IU-cyan timetable board
+        board: {
+          DEFAULT: "#E6F4FB",
+          line: "#B5DEF0",
+          head: "#2E3192",
+          muted: "#4D6A94",
+          button: "#2E3192",
+        },
+        signal: { DEFAULT: "#29ABE2", deep: "#1A86B8" },
+        paper: { DEFAULT: "#F1F4FA", raised: "#F8F9FD" },
+        ink: { DEFAULT: "#161A40", soft: "#4A4F7A", faint: "#5C6188" },
+        hairline: { DEFAULT: "#DCE0EF", strong: "#B9BFDA" },
         soldout: { DEFAULT: "#C8312B", wash: "#FBECEB" },
       },
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', ...defaultTheme.fontFamily.sans],
-        cond: ['"Barlow Semi Condensed"', ...defaultTheme.fontFamily.sans],
+        sans: ["Nunito", ...defaultTheme.fontFamily.sans],
+        cond: ["Nunito", ...defaultTheme.fontFamily.sans],
       },
       letterSpacing: { board: "0.08em", label: "0.12em" },
     },

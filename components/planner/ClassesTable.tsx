@@ -9,24 +9,16 @@ import {
 import { MessageKey, useI18n } from "lib/i18n";
 import { usePlanner } from "./PlannerProvider";
 
-// Edusoft's column order; the course name sits on each course's header row.
+// Only what matters for picking a class, as in the original IUGen, plus the
+// seats left; the course name sits on each course's header row.
 const COLUMNS: MessageKey[] = [
-  "col.registrationCode",
-  "col.courseId",
-  "col.group",
-  "col.practice",
-  "col.credits",
-  "col.paidCredits",
   "col.classCode",
   "col.capacity",
   "col.remaining",
-  "col.lab",
   "col.day",
   "col.start",
-  "col.periods",
-  "col.room",
   "col.lecturer",
-  "col.dates",
+  "col.room",
 ];
 
 const checkboxClass =
@@ -93,11 +85,11 @@ const ClassRow = ({ classObject }: { classObject: ClassObject }) => {
   const { toggleClass, deleteClass } = usePlanner();
   const isFull = isClassFull(classObject);
   const group = getClassGroup(classObject);
-  const cell = "px-1 py-1.5 align-top";
+  const cell = "px-2 py-1.5 text-center align-top";
 
   return (
     <tr
-      className={`tabular border-b border-hairline font-cond text-[0.9rem] ${
+      className={`tabular border-b border-hairline text-[0.9rem] ${
         isFull ? "text-ink-faint" : "text-ink"
       } ${classObject.isActive ? "" : "bg-paper-raised/60"}`}
       title={isFull ? t("classes.fullHint") : undefined}
@@ -109,43 +101,28 @@ const ClassRow = ({ classObject }: { classObject: ClassObject }) => {
           onChange={() => toggleClass(classObject)}
         />
       </td>
-      <td className={cell}>
-        {classObject.registrationCode || classObject.courseID}
-      </td>
-      <td className={cell}>{classObject.courseID}</td>
-      <td className={`${cell} font-semibold`}>{classObject.group ?? group}</td>
-      <td className={cell}>{classObject.practice || "—"}</td>
-      <td className={cell}>{classObject.credits ?? "—"}</td>
-      <td className={cell}>{classObject.paidCredits || "—"}</td>
-      <td className={cell}>{classObject.classCode ?? "—"}</td>
-      <td className={cell}>{classObject.capacity ?? "—"}</td>
+      <td className={cell}>{classObject.classCode || "—"}</td>
+      <td className={cell}>{classObject.capacity || "—"}</td>
       <td className={cell}>
         {isFull ? (
-          <span className="inline-block border-[1.5px] border-soldout px-1 font-cond text-[0.8rem] font-bold uppercase leading-4 tracking-board text-soldout">
+          <span className="inline-block border-[1.5px] border-soldout px-1 text-[0.8rem] font-bold uppercase leading-4 tracking-board text-soldout">
             {t("classes.full")}
           </span>
         ) : (
           classObject.remaining || "—"
         )}
       </td>
-      <td className={cell}>{classObject.labMark || "—"}</td>
-      <td className={`${cell} font-sans text-[0.8rem]`}>
+      <td className={cell}>
         <Lines values={classObject.date.map((date) => dayName(date))} />
       </td>
       <td className={cell}>
         <Lines values={classObject.startPeriod} />
       </td>
       <td className={cell}>
-        <Lines values={classObject.periodsCount} />
+        <Lines values={classObject.lecturer} />
       </td>
       <td className={cell}>
         <Lines values={classObject.location} />
-      </td>
-      <td className={`${cell} font-sans text-[0.8rem]`}>
-        <Lines values={classObject.lecturer} />
-      </td>
-      <td className={`${cell} whitespace-nowrap text-[0.7rem]`}>
-        <Lines values={classObject.dateRanges ?? ["—"]} />
       </td>
       <td className="py-1 pr-1 text-right align-top">
         <DeleteButton
@@ -295,7 +272,7 @@ const ClassesTable = () => {
         <EmptyState />
       ) : (
         <div className="relative max-h-[max(16rem,calc(100vh-25rem))] overflow-auto border border-hairline-strong bg-white">
-          <table className="w-full min-w-[720px] border-collapse text-left">
+          <table className="w-full min-w-[600px] border-collapse text-left">
             <thead>
               <tr className="border-b border-enamel">
                 <th className="sticky top-0 z-10 w-7 bg-white pl-2">
@@ -305,7 +282,7 @@ const ClassesTable = () => {
                   <th
                     key={key}
                     scope="col"
-                    className="sticky top-0 z-10 bg-white px-1 py-2 align-bottom font-cond text-xs font-semibold uppercase leading-tight tracking-[0.04em] text-enamel shadow-[inset_0_-1px_0_#0A3A82]"
+                    className="sticky top-0 z-10 bg-white px-2 py-2 text-center align-bottom text-sm font-bold leading-tight text-enamel shadow-[inset_0_-1px_0_#2E3192]"
                   >
                     {t(key)}
                   </th>

@@ -1,6 +1,5 @@
 import { forwardRef, ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { getClassGroup } from "lib/courseAndClassUtils";
 import { useI18n } from "lib/i18n";
 import { formatMinutes, getPeriodStart } from "lib/periods";
 import {
@@ -37,8 +36,8 @@ interface TimetableBoardProps {
   isFull?: boolean;
 }
 
-// The chosen timetable as an enamel station board: periods run down like
-// departure times, days across, each class a flat block in its course colour.
+// The chosen timetable on a light blue board: periods run down, days across,
+// each class a block in its course colour showing name, room and lecturer.
 const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
   ({ completeSchedule, heading, isFull = false }, ref) => {
     const { t, dayName } = useI18n();
@@ -74,11 +73,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
     return (
       <div
         ref={ref}
-        className="print-board bg-enamel p-3 text-white sm:p-4"
-        // Enamel sign keyline, inset from the plate edge.
-        style={{
-          boxShadow: "inset 0 0 0 5px #0A3A82, inset 0 0 0 6px #3E64A6",
-        }}
+        className="print-board bg-board p-3 text-ink sm:p-4"
       >
         {heading}
         <div className="mt-3">
@@ -86,7 +81,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
             ref={gridRef}
             role="table"
             aria-label={t("board.title")}
-            className="grid border-l border-t border-enamel-line"
+            className="grid border-l border-t border-board-line"
             style={{
               gridTemplateColumns: `${
                 showCodes ? "2rem" : "2.6rem"
@@ -96,14 +91,14 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
           >
             <div
               role="columnheader"
-              className="border-b border-r border-enamel-line"
+              className="border-b border-r border-board-line"
               aria-label={t("board.period")}
             />
             {WEEK.map((weekDate) => (
               <div
                 key={weekDate}
                 role="columnheader"
-                className="flex items-center border-b border-r border-enamel-line px-1.5 font-cond text-xs font-bold uppercase tracking-board text-signal"
+                className="flex items-center border-b border-r border-board-line px-1.5 font-cond text-xs font-bold uppercase tracking-board text-board-head"
               >
                 {dayName(weekDate, true)}
               </div>
@@ -115,15 +110,15 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                 <div
                   key={`p${period}`}
                   role="rowheader"
-                  className={`tabular flex flex-col items-end justify-start border-r border-enamel-line pr-1 pt-0.5 font-cond leading-none ${
+                  className={`tabular flex flex-col items-end justify-start border-r border-board-line pr-1 pt-0.5 font-cond leading-none ${
                     isBreakAfter(period) ? "border-b-2" : "border-b"
                   }`}
                   style={{ gridColumn: 1, gridRow: period + 1 }}
                 >
-                  <span className="text-sm font-semibold text-white">
+                  <span className="text-sm font-bold text-board-head">
                     {period}
                   </span>
-                  <span className="mt-0.5 text-[0.65rem] text-enamel-muted">
+                  <span className="mt-0.5 text-[0.65rem] text-board-muted">
                     {formatMinutes(getPeriodStart(period))}
                   </span>
                 </div>
@@ -136,7 +131,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                 <div
                   key={`c${index}`}
                   aria-hidden="true"
-                  className={`border-r border-enamel-line ${
+                  className={`border-r border-board-line ${
                     isBreakAfter(period) ? "border-b-2" : "border-b"
                   }`}
                   style={{ gridColumn: (index % 7) + 2, gridRow: period + 1 }}
@@ -166,29 +161,25 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
                     }}
                   >
                     {showCodes ? (
-                      <span className="font-cond text-[0.66rem] font-bold leading-tight">
+                      <span className="text-[0.66rem] font-bold leading-tight">
                         {classObject.courseID}
                       </span>
                     ) : (
                       // IU course names are English: hyphenate them as English.
                       <span
                         lang="en"
-                        className="overflow-hidden font-cond text-[0.8rem] font-semibold leading-[1.1] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
+                        className="overflow-hidden text-[0.8rem] font-bold leading-[1.15] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
                       >
                         {classObject.courseName}
                       </span>
                     )}
-                    <span
-                      className="tabular font-cond text-[0.7rem] font-semibold leading-tight"
-                      title={t("board.group", {
-                        group: getClassGroup(classObject),
-                      })}
-                    >
-                      {getClassGroup(classObject)}
-                      {!showCodes && ` · ${classObject.location[index]}`}
-                    </span>
+                    {!showCodes && (
+                      <span className="text-[0.72rem] font-semibold leading-tight">
+                        {classObject.location[index]}
+                      </span>
+                    )}
                     {!showCodes && lecturer && lecturer != "-" && (
-                      <span className="font-cond text-[0.7rem] leading-tight">
+                      <span className="text-[0.72rem] leading-tight">
                         {lecturer}
                       </span>
                     )}

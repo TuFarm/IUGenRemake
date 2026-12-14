@@ -46,22 +46,13 @@ const vi = {
     "Lớp đã hết chỗ, không được xếp vào TKB trừ khi bạn chọn lại.",
   "classes.credits": "{credits} tín chỉ",
 
-  "col.registrationCode": "Mã MHBĐ",
-  "col.courseId": "Mã MH",
-  "col.group": "NMH",
-  "col.practice": "TTH",
-  "col.credits": "STC",
-  "col.paidCredits": "STCHP",
   "col.classCode": "Mã lớp",
   "col.capacity": "Sĩ số",
   "col.remaining": "CL",
-  "col.lab": "TH",
   "col.day": "Thứ",
-  "col.start": "Tiết BD",
-  "col.periods": "ST",
+  "col.start": "Tiết bắt đầu",
   "col.room": "Phòng",
   "col.lecturer": "Giảng viên",
-  "col.dates": "TG học",
 
   "options.title": "Phương án",
   "options.count": "{count} phương án",
@@ -95,7 +86,6 @@ const vi = {
   "board.icsNone":
     "Không có buổi nào có TG học để xuất lịch. Hãy dán lại bảng từ Edusoft.",
   "board.period": "Tiết",
-  "board.group": "Nhóm {group}",
 
   "import.title": "Nhập {file}",
   "import.body":
@@ -187,22 +177,13 @@ const en: Record<MessageKey, string> = {
     "This class is full and is left out of timetables unless you check it.",
   "classes.credits": "{credits} credits",
 
-  "col.registrationCode": "Reg. code",
-  "col.courseId": "Course",
-  "col.group": "Group",
-  "col.practice": "Lab grp",
-  "col.credits": "Cr",
-  "col.paidCredits": "Paid cr",
   "col.classCode": "Class",
   "col.capacity": "Size",
   "col.remaining": "Left",
-  "col.lab": "Lab",
-  "col.day": "Day",
-  "col.start": "Start",
-  "col.periods": "Len",
-  "col.room": "Room",
+  "col.day": "Date",
+  "col.start": "Start Period",
+  "col.room": "Location",
   "col.lecturer": "Lecturer",
-  "col.dates": "Dates",
 
   "options.title": "Options",
   "options.count": "{count} timetables",
@@ -238,7 +219,6 @@ const en: Record<MessageKey, string> = {
   "board.icsNone":
     "No session has dates to export. Paste the table from Edusoft again.",
   "board.period": "Period",
-  "board.group": "Group {group}",
 
   "import.title": "Import {file}",
   "import.body":

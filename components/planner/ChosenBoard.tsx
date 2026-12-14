@@ -14,7 +14,7 @@ import { sameSchedule, usePlanner } from "./PlannerProvider";
 import TimetableBoard from "./TimetableBoard";
 
 const toolClass =
-  "inline-flex items-center gap-1 border border-enamel-soft px-2 py-1.5 text-xs font-medium text-white transition-colors hover:border-enamel-frost hover:bg-enamel-deep disabled:opacity-50";
+  "inline-flex items-center gap-1 border border-board-line bg-white px-2 py-1.5 text-xs font-semibold text-board-head transition-colors hover:border-board-head disabled:opacity-50";
 
 function totalCredits(completeSchedule: CompleteSchedule) {
   return completeSchedule.reduce(
@@ -53,9 +53,9 @@ const ChosenBoard = () => {
     return (
       <section
         aria-label={t("board.title")}
-        className="bg-enamel p-5 text-enamel-frost"
+        className="bg-board p-5 text-board-muted"
       >
-        <h2 className="font-cond text-xl font-bold text-white">
+        <h2 className="text-xl font-extrabold text-board-head">
           {t("board.title")}
         </h2>
         <p className="mt-2 text-sm">{t("board.empty")}</p>
@@ -77,7 +77,7 @@ const ChosenBoard = () => {
       if (!exportRef.current) throw Error("Export board is not mounted");
       const dataUrl = await toPng(exportRef.current, {
         pixelRatio: 2,
-        backgroundColor: "#0A3A82",
+        backgroundColor: "#E6F4FB",
         cacheBust: true,
       });
       downloadUrl(datedFileName("iuhaha-tkb", "png"), dataUrl);
@@ -109,10 +109,10 @@ const ChosenBoard = () => {
 
   const heading = (
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <h2 className="font-cond text-xl font-bold leading-tight text-white">
+      <h2 className="text-xl font-extrabold leading-tight text-board-head">
         {t("board.title")}
       </h2>
-      <p className="tabular font-cond text-sm font-semibold uppercase tracking-board text-signal">
+      <p className="tabular text-sm font-semibold text-board-muted">
         {optionIndex >= 0
           ? t("board.preview", { number: optionIndex + 1 })
           : t("board.notInOptions")}
@@ -122,12 +122,12 @@ const ChosenBoard = () => {
   );
 
   return (
-    <section aria-label={t("board.title")} className="bg-enamel">
+    <section aria-label={t("board.title")} className="bg-board">
       <div className="print-hide flex flex-wrap items-center gap-1 px-3 pt-3 sm:px-4 sm:pt-4">
         {isChosen ? (
           <button
             type="button"
-            className="inline-flex items-center gap-1 border border-signal bg-signal px-2 py-1.5 text-xs font-bold text-ink"
+            className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white"
             onClick={() => selectSchedule(null)}
             title={t("board.release")}
           >
@@ -137,7 +137,7 @@ const ChosenBoard = () => {
         ) : (
           <button
             type="button"
-            className="inline-flex items-center gap-1 border border-signal bg-signal px-2 py-1.5 text-xs font-bold text-ink hover:bg-white"
+            className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white hover:bg-enamel-deep"
             onClick={() => selectSchedule(schedule)}
           >
             {t("board.choose")}
