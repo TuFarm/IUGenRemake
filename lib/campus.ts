@@ -11,14 +11,14 @@ import {
 // and Resources are about 2 km from the main campus.
 //   main:        A1.109, A2.208, QTA1.204, LA1.608 (labs in A1/A2)
 //   library:     L.201, L201
-//   environment: C401
+//   environment: C.410
 export type Campus = "main" | "library" | "environment";
 
 export function getCampus(room: string | undefined): Campus | undefined {
   const code = (room ?? "").trim().toUpperCase();
   if (/^(QT)?A\d/.test(code) || /^LA\d/.test(code)) return "main";
   if (/^L\.?\d/.test(code)) return "library";
-  if (/^C\.?\d/.test(code)) return "environment";
+  if (/^C\.\d/.test(code)) return "environment";
   return undefined;
 }
 

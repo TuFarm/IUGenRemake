@@ -1,6 +1,8 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import { CAMPUS_CLASS } from "../../components/planner/RoomTag";
+import { Campus } from "../../lib/campus";
 import { Lang, useI18n } from "../../lib/i18n";
 import {
   formatMinutes,
@@ -15,6 +17,13 @@ interface Step {
   image?: { src: string; alt: string };
 }
 
+interface Place {
+  campus: Campus;
+  name: string;
+  rooms: string[];
+  body: string;
+}
+
 const CONTENT: Record<
   Lang,
   {
@@ -22,6 +31,9 @@ const CONTENT: Record<
     intro: string;
     stepsTitle: string;
     steps: Step[];
+    roomsTitle: string;
+    places: Place[];
+    roomsNote: string;
     addDropTitle: string;
     addDrop: string[];
     faqTitle: string;
@@ -64,6 +76,29 @@ const CONTENT: Record<
         body: "Ảnh PNG để gửi bạn bè, Lịch .ics để nhập vào Google Calendar hay Outlook, In / PDF để in, Lưu .json để làm tiếp sau này.",
       },
     ],
+    roomsTitle: "Phòng học ở đâu",
+    places: [
+      {
+        campus: "main",
+        name: "Cơ sở chính, Trường Đại học Quốc tế",
+        rooms: ["A1.109", "A2.208", "QTA1.204", "LA1.608"],
+        body: "Phòng bắt đầu bằng A, QTA hoặc LA (phòng lab) đều ở trong trường.",
+      },
+      {
+        campus: "library",
+        name: "Thư viện Trung tâm",
+        rooms: ["L.201"],
+        body: "Phòng bắt đầu bằng L. Cách trường khoảng 2 km.",
+      },
+      {
+        campus: "environment",
+        name: "Viện Môi trường và Tài nguyên",
+        rooms: ["C.410"],
+        body: "Phòng bắt đầu bằng C. Cách trường khoảng 2 km.",
+      },
+    ],
+    roomsNote:
+      "Giữa hai tiết liền nhau chỉ nghỉ 5–10 phút, không đủ để đi 2 km. Khi thời khóa biểu phải chạy cơ sở, IUHaha hiện cảnh báo trên bảng và đánh dấu ⚠ ở phương án đó; bật Tránh chạy cơ sở để ẩn hẳn những phương án này. Mã phòng trong bảng lớp và tên cơ sở trong Lịch .ics cũng được ghi rõ.",
     addDropTitle: "Tuần add-drop",
     addDrop: [
       "Giảng viên trên Edusoft chỉ hiện vào tuần add-drop. Đừng làm lại từ đầu: bấm Nhập .json với tệp đã lưu (hoặc mở lại trang, dữ liệu được tự lưu), rồi dán lại bảng từ Edusoft.",
@@ -127,6 +162,29 @@ const CONTENT: Record<
         body: "PNG image to share, Calendar .ics for Google Calendar or Outlook, Print / PDF for paper, Save .json to continue later.",
       },
     ],
+    roomsTitle: "Where are the rooms",
+    places: [
+      {
+        campus: "main",
+        name: "Main campus, International University",
+        rooms: ["A1.109", "A2.208", "QTA1.204", "LA1.608"],
+        body: "Rooms starting with A, QTA or LA (labs) are on campus.",
+      },
+      {
+        campus: "library",
+        name: "Central Library",
+        rooms: ["L.201"],
+        body: "Rooms starting with L. About 2 km from campus.",
+      },
+      {
+        campus: "environment",
+        name: "Institute for Environment and Resources",
+        rooms: ["C.410"],
+        body: "Rooms starting with C. About 2 km from campus.",
+      },
+    ],
+    roomsNote:
+      "Back-to-back periods have only a 5–10 minute break, not enough to travel 2 km. When a timetable switches campus, IUHaha warns on the board and marks that option with ⚠; turn on Avoid campus moves to hide such options. Rooms in the class table are coloured by campus, and the .ics calendar names the campus too.",
     addDropTitle: "Add-drop week",
     addDrop: [
       "Edusoft only shows lecturers in the add-drop week. Don't start over: press Import .json with your saved file (or just reopen the page, it saves itself), then paste the table from Edusoft again.",
@@ -216,6 +274,40 @@ const DocsIndex: NextPage = () => {
               </li>
             ))}
           </ol>
+
+          <h2 className="mt-10 font-cond text-xl font-bold uppercase tracking-label text-ink">
+            {c.roomsTitle}
+          </h2>
+          <ul className="mt-3 border-t border-hairline-strong">
+            {c.places.map((place) => (
+              <li
+                key={place.campus}
+                className="grid gap-x-4 gap-y-1 border-b border-hairline py-4 sm:grid-cols-[10rem_1fr]"
+              >
+                <p className="tabular flex flex-wrap content-start gap-1 font-cond text-sm">
+                  {place.rooms.map((room) => (
+                    <span
+                      key={room}
+                      className={`px-1 font-semibold ${
+                        CAMPUS_CLASS[place.campus]
+                      }`}
+                    >
+                      {room}
+                    </span>
+                  ))}
+                </p>
+                <div className="sm:col-start-2 sm:row-start-1">
+                  <h3 className="font-semibold text-ink">{place.name}</h3>
+                  <p className="mt-1 max-w-[65ch] leading-relaxed text-ink-soft">
+                    {place.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 max-w-[65ch] leading-relaxed text-ink-soft">
+            {c.roomsNote}
+          </p>
 
           <h2 className="mt-10 font-cond text-xl font-bold uppercase tracking-label text-ink">
             {c.addDropTitle}

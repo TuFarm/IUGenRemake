@@ -1,3 +1,4 @@
+import { Campus, getCampus } from "./campus";
 import { getClassGroup } from "./courseAndClassUtils";
 import { getPeriodsEnd, getPeriodStart } from "./periods";
 import { CompleteSchedule, SERIAL_DATE, _parseDateRange } from "./schedule";
@@ -60,7 +61,12 @@ export interface IcsResult {
   skippedCount: number; // sessions without a usable TG học date range
 }
 
-export function scheduleToIcs(completeSchedule: CompleteSchedule): IcsResult {
+// The campus goes after the room, e.g. "C.410 - Viện Môi trường và Tài
+// nguyên", so the calendar reminder says where to go.
+export function scheduleToIcs(
+  completeSchedule: CompleteSchedule,
+  campusName?: (campus: Campus) => string
+): IcsResult {
   const stamp = formatUTC(new Date());
   const events: string[][] = [];
   let skippedCount = 0;
@@ -86,7 +92,10 @@ export function scheduleToIcs(completeSchedule: CompleteSchedule): IcsResult {
       const startPeriod = classObject.startPeriod[index];
       const periodsCount = classObject.periodsCount[index];
       const lecturer = classObject.lecturer[index];
-      const location = classObject.location[index];
+      const room = classObject.location[index];
+      const campus = getCampus(room);
+      const location =
+        campus && campusName ? `${room} - ${campusName(campus)}` : room;
       const description = [
         `${classObject.courseID} - ${getClassGroup(classObject)}`,
         classObject.classCode,

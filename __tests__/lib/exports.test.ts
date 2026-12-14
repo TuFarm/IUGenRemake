@@ -103,6 +103,17 @@ describe("scheduleToIcs()", () => {
     expect(ics.split("\r\n").every((line) => line.length <= 75)).toBe(true);
   });
 
+  it("should add the campus to the room", () => {
+    const coursesMap = parseClassInput(edusoftInput, "chromium");
+    const { schedules } = generateSchedule(coursesMap, false, 0);
+    const completeSchedule = mapToCompleteSchedule(coursesMap, schedules[0]);
+
+    const { ics } = scheduleToIcs(completeSchedule, (campus) =>
+      campus == "main" ? "Cơ sở chính" : campus
+    );
+    expect(ics).toContain("LOCATION:A1.109 - Cơ sở chính\r\n");
+  });
+
   it("should skip sessions without a date range", () => {
     const coursesMap: CoursesMap = new Map();
     _initializeCourseMap(coursesMap);

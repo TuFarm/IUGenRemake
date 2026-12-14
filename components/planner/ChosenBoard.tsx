@@ -93,7 +93,10 @@ const ChosenBoard = () => {
   };
 
   const exportIcs = () => {
-    const { ics, eventsCount, skippedCount } = scheduleToIcs(completeSchedule);
+    const { ics, eventsCount, skippedCount } = scheduleToIcs(
+      completeSchedule,
+      (campus) => t(`campus.${campus}`)
+    );
     if (!eventsCount) {
       setNotice({ kind: "error", messages: [{ key: "board.icsNone" }] });
       return;

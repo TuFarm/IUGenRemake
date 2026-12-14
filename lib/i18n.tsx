@@ -98,7 +98,7 @@ const vi = {
   "campus.move":
     "{day}: hết tiết {end} ở {fromRoom} ({fromCampus}), tiết {start} đã ở {toRoom} ({toCampus}), chỉ nghỉ {minutes} phút.",
   "campus.hint":
-    "Thư viện Trung tâm (phòng L) và Viện Môi trường và Tài nguyên (phòng C) cách trường khoảng 2 km, rất dễ trễ học. Thử chọn phương án khác hoặc bật “Tránh chạy cơ sở”.",
+    "Thư viện Trung tâm (phòng L.xxx) và Viện Môi trường và Tài nguyên (phòng C.xxx) cách trường khoảng 2 km, rất dễ trễ học. Thử chọn phương án khác hoặc bật “Tránh chạy cơ sở”.",
   "campus.badge": "Phải đi từ {room} ({campus}) sang, chỉ nghỉ {minutes} phút",
   "campus.optionBadge": "Phương án này phải chạy cơ sở",
 
@@ -153,13 +153,14 @@ const vi = {
   "tip.col.start":
     "Tiết bắt đầu của từng buổi. Giờ của các tiết có ở trang Hướng dẫn.",
   "tip.col.lecturer": "Giảng viên thường chỉ hiện vào tuần add-drop.",
-  "tip.col.room": "Phòng học của từng buổi.",
+  "tip.col.room":
+    "Phòng học của từng buổi, tô màu theo cơ sở: xanh là cơ sở chính, cam là Thư viện Trung tâm (L.xxx), lục là Viện Môi trường và Tài nguyên (C.xxx).",
   "tip.noAdjacent":
     "Bỏ các phương án có hai lớp học nối tiếp nhau không nghỉ trong cùng một ngày.",
   "tip.minFreeDays":
     "Số ngày từ Thứ Hai tới Thứ Bảy tối thiểu không có buổi học nào.",
   "tip.avoidCampusMove":
-    "Bỏ các phương án phải đổi cơ sở giữa 2 tiết liền nhau. Phòng A, QTA, LA ở cơ sở chính; phòng L ở Thư viện Trung tâm và phòng C ở Viện Môi trường, cách trường khoảng 2 km.",
+    "Bỏ các phương án phải đổi cơ sở giữa 2 tiết liền nhau. Phòng A, QTA, LA ở cơ sở chính; phòng L.xxx ở Thư viện Trung tâm và phòng C.xxx ở Viện Môi trường, cách trường khoảng 2 km.",
   "tip.choose":
     "Chốt phương án này. Khi bạn đổi lớp hay bộ lọc, nó vẫn được giữ trên bảng.",
   "tip.release": "Bấm để bỏ chốt phương án này.",
@@ -271,7 +272,7 @@ const en: Record<MessageKey, string> = {
   "board.periodRange": "periods {start}–{end}",
   "board.onlyDates": "only {dates}",
 
-  "campus.main": "main campus",
+  "campus.main": "Main campus",
   "campus.library": "Central Library",
   "campus.environment": "Institute for Environment and Resources",
   "campus.weekday": "{day}",
@@ -279,7 +280,7 @@ const en: Record<MessageKey, string> = {
   "campus.move":
     "{day}: period {end} ends in {fromRoom} ({fromCampus}), period {start} starts in {toRoom} ({toCampus}), only {minutes} minutes apart.",
   "campus.hint":
-    "The Central Library (L rooms) and the Institute for Environment and Resources (C rooms) are about 2 km from campus, so you'll likely be late. Try another option or turn on “Avoid campus moves”.",
+    "The Central Library (L.xxx rooms) and the Institute for Environment and Resources (C.xxx rooms) are about 2 km from campus, so you'll likely be late. Try another option or turn on “Avoid campus moves”.",
   "campus.badge": "Coming from {room} ({campus}) with only {minutes} minutes",
   "campus.optionBadge": "This option has campus moves",
 
@@ -335,13 +336,14 @@ const en: Record<MessageKey, string> = {
   "tip.col.start":
     "The first period of each session. Period times are on the Docs page.",
   "tip.col.lecturer": "Lecturers usually appear only in add-drop week.",
-  "tip.col.room": "The room of each session.",
+  "tip.col.room":
+    "The room of each session, coloured by campus: blue for the main campus, orange for the Central Library (L.xxx), green for the Institute for Environment and Resources (C.xxx).",
   "tip.noAdjacent":
     "Leave out timetables where two classes run back to back on the same day.",
   "tip.minFreeDays":
     "The minimum number of days from Monday to Saturday with no classes.",
   "tip.avoidCampusMove":
-    "Hide options that switch campus between back-to-back periods. A, QTA and LA rooms are on the main campus; L rooms are in the Central Library and C rooms in the Institute for Environment and Resources, about 2 km away.",
+    "Hide options that switch campus between back-to-back periods. A, QTA and LA rooms are on the main campus; L.xxx rooms are in the Central Library and C.xxx rooms in the Institute for Environment and Resources, about 2 km away.",
   "tip.choose":
     "Pin this option. It stays on the board when you change classes or filters.",
   "tip.release": "Click to unpin this option.",

@@ -49,8 +49,9 @@ describe("getCampus", () => {
     ["LA1.608", "main"],
     ["L.201", "library"],
     ["L201", "library"],
-    ["C401", "environment"],
+    ["C.410", "environment"],
     ["c.401", "environment"],
+    ["C401", undefined],
     ["-", undefined],
     ["", undefined],
     ["Online", undefined],
@@ -91,7 +92,7 @@ describe("findCampusMoves", () => {
   });
 
   it("finds a move back to the main campus too", () => {
-    const away = tuesday({ startPeriod: [7], location: ["C401"] });
+    const away = tuesday({ startPeriod: [7], location: ["C.410"] });
     const back = classObject({
       id: "BACK",
       date: ["Tue"],

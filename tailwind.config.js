@@ -31,6 +31,9 @@ module.exports = {
         ink: { DEFAULT: "#161A40", soft: "#4A4F7A", faint: "#5C6188" },
         hairline: { DEFAULT: "#DCE0EF", strong: "#B9BFDA" },
         soldout: { DEFAULT: "#C8312B", wash: "#FBECEB" },
+        // Rooms off the main campus, about 2 km away
+        library: { DEFAULT: "#9A5208", wash: "#FCEFDF" },
+        institute: { DEFAULT: "#1B6B45", wash: "#E2F3EA" },
       },
       fontFamily: {
         sans: ["Nunito", ...defaultTheme.fontFamily.sans],
