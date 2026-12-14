@@ -1,5 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { memo, useEffect, useMemo, useState } from "react";
+import { toBoardBlocks } from "lib/board";
 import { CoursesMap } from "lib/classInput";
 import { useI18n } from "lib/i18n";
 import {
@@ -68,24 +69,22 @@ const MiniBoard = memo(function MiniBoard({
         }}
         aria-hidden="true"
       >
-        {completeSchedule.flatMap(({ classObject, color }) =>
-          classObject.date.map((weekDate, index) => (
+        {toBoardBlocks(completeSchedule).map(
+          ({ key, color, weekDate, start, end, lane, lanes }) => (
             <span
-              key={`${classObject.id}-${index}`}
+              key={key}
               className="absolute"
               style={{
                 background: color,
                 left: `calc(${
                   (SERIAL_DATE.get(weekDate) ?? 0) / 7
-                } * 100% + 1px)`,
-                width: "calc(100% / 7 - 2px)",
-                top: `${
-                  ((classObject.startPeriod[index] - 1) / periods) * 100
-                }%`,
-                height: `${(classObject.periodsCount[index] / periods) * 100}%`,
+                } * 100% + ${lane} * 100% / ${7 * lanes} + 1px)`,
+                width: `calc(100% / ${7 * lanes} - 2px)`,
+                top: `${((start - 1) / periods) * 100}%`,
+                height: `${((end - start + 1) / periods) * 100}%`,
               }}
             />
-          ))
+          )
         )}
       </span>
     </button>

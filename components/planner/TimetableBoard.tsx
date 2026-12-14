@@ -1,5 +1,6 @@
 import { forwardRef, ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { toBoardBlocks } from "lib/board";
 import { useI18n } from "lib/i18n";
 import { formatMinutes, getPeriodStart } from "lib/periods";
 import {
@@ -42,6 +43,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
   ({ completeSchedule, heading, isFull = false }, ref) => {
     const { t, dayName } = useI18n();
     const periods = getPeriodsToDisplay(completeSchedule);
+    const blocks = toBoardBlocks(completeSchedule);
 
     // Narrow boards (phones, the 1280px layout) show course codes, not names.
     const gridRef = useRef<HTMLDivElement>(null);
@@ -71,10 +73,7 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
     const showCodes = isCompact && !isFull && !isPrinting;
 
     return (
-      <div
-        ref={ref}
-        className="print-board bg-board p-3 text-ink sm:p-4"
-      >
+      <div ref={ref} className="print-board bg-board p-3 text-ink sm:p-4">
         {heading}
         <div className="mt-3">
           <div
@@ -139,53 +138,78 @@ const TimetableBoard = forwardRef<HTMLDivElement, TimetableBoardProps>(
               );
             })}
 
-            {completeSchedule.flatMap(({ classObject, color }) =>
-              classObject.date.map((weekDate, index) => {
-                const start = classObject.startPeriod[index];
-                const lecturer = classObject.lecturer[index];
-                return (
-                  <div
-                    key={`${classObject.id}-${index}`}
-                    role="cell"
-                    className={`${
-                      isFull ? "" : "flip-in "
-                    }m-px flex flex-col gap-0.5 overflow-hidden py-1 text-ink ${
-                      showCodes ? "px-0.5" : "px-1.5"
-                    }`}
-                    style={{
-                      background: color,
-                      gridColumn: (SERIAL_DATE.get(weekDate) ?? 0) + 2,
-                      gridRow: `${start + 1} / span ${
-                        classObject.periodsCount[index]
-                      }`,
-                    }}
-                  >
-                    {showCodes ? (
-                      <span className="text-[0.66rem] font-bold leading-tight">
-                        {classObject.courseID}
-                      </span>
-                    ) : (
-                      // IU course names are English: hyphenate them as English.
+            {blocks.map(
+              ({
+                key,
+                classObject,
+                color,
+                weekDate,
+                start,
+                end,
+                location,
+                lecturer,
+                parts,
+                lane,
+                lanes,
+              }) => (
+                <div
+                  key={key}
+                  role="cell"
+                  className={`${
+                    isFull ? "" : "flip-in "
+                  }m-px flex flex-col gap-0.5 self-stretch overflow-hidden py-1 text-ink ${
+                    showCodes ? "px-0.5" : "px-1.5"
+                  }`}
+                  style={{
+                    background: color,
+                    gridColumn: (SERIAL_DATE.get(weekDate) ?? 0) + 2,
+                    gridRow: `${start + 1} / span ${end - start + 1}`,
+                    ...(lanes > 1 && {
+                      justifySelf: "start",
+                      width: `calc(100% / ${lanes} - 2px)`,
+                      marginLeft: `calc(100% / ${lanes} * ${lane} + 1px)`,
+                    }),
+                  }}
+                >
+                  {showCodes ? (
+                    <span className="text-[0.66rem] font-bold leading-tight">
+                      {classObject.courseID}
+                    </span>
+                  ) : (
+                    // IU course names are English: hyphenate them as English.
+                    <span
+                      lang="en"
+                      className="overflow-hidden text-[0.8rem] font-bold leading-[1.15] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
+                    >
+                      {classObject.courseName}
+                    </span>
+                  )}
+                  {!showCodes && location && (
+                    <span className="text-[0.72rem] font-semibold leading-tight">
+                      {location}
+                    </span>
+                  )}
+                  {!showCodes && lecturer && (
+                    <span className="text-[0.72rem] leading-tight">
+                      {lecturer}
+                    </span>
+                  )}
+                  {!showCodes &&
+                    parts.map((part, index) => (
                       <span
-                        lang="en"
-                        className="overflow-hidden text-[0.8rem] font-bold leading-[1.15] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [display:-webkit-box] [hyphens:auto]"
+                        key={index}
+                        className="tabular text-[0.68rem] leading-tight"
                       >
-                        {classObject.courseName}
+                        {part.dateRange}
+                        {parts.length > 1 &&
+                          ` · ${t("board.periodRange", {
+                            start: part.start,
+                            end: part.end,
+                          })}`}
                       </span>
-                    )}
-                    {!showCodes && (
-                      <span className="text-[0.72rem] font-semibold leading-tight">
-                        {classObject.location[index]}
-                      </span>
-                    )}
-                    {!showCodes && lecturer && lecturer != "-" && (
-                      <span className="text-[0.72rem] leading-tight">
-                        {lecturer}
-                      </span>
-                    )}
-                  </div>
-                );
-              })
+                    ))}
+                </div>
+              )
             )}
           </div>
         </div>
