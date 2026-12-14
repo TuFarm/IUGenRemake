@@ -11,6 +11,7 @@ import { useI18n } from "lib/i18n";
 import {
   DISPLAY_PERIODS,
   mapToCompleteSchedule,
+  MAX_CREDITS,
   Schedule,
   SERIAL_DATE,
 } from "lib/schedule";
@@ -119,6 +120,8 @@ const OptionsPanel = () => {
     schedules,
     hasAnyActive,
     isTruncated,
+    isOverCredits,
+    minCredits,
     settings,
     setSettings,
     selectedSchedule,
@@ -205,7 +208,24 @@ const OptionsPanel = () => {
         </div>
       </div>
 
-      {schedules.length == 0 ? (
+      {isOverCredits ? (
+        <p
+          role="alert"
+          className="flex items-start gap-2 border border-soldout bg-soldout-wash px-4 py-4 text-sm text-ink"
+        >
+          <ExclamationTriangleIcon
+            className="mt-0.5 h-4 w-4 shrink-0 text-soldout"
+            aria-hidden="true"
+          />
+          <span>
+            {t("options.overCredits", {
+              credits: minCredits,
+              max: MAX_CREDITS,
+              over: minCredits - MAX_CREDITS,
+            })}
+          </span>
+        </p>
+      ) : schedules.length == 0 ? (
         <p className="border border-dashed border-hairline-strong bg-white px-4 py-6 text-sm text-ink-soft">
           {hasAnyActive ? t("options.none") : t("options.noneActive")}
         </p>

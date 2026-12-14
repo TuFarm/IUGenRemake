@@ -11,7 +11,11 @@ import { findCampusMoves } from "lib/campus";
 import { datedFileName, downloadText, downloadUrl } from "lib/download";
 import { Message, useI18n } from "lib/i18n";
 import { scheduleToIcs } from "lib/ics";
-import { CompleteSchedule, mapToCompleteSchedule } from "lib/schedule";
+import {
+  CompleteSchedule,
+  mapToCompleteSchedule,
+  MAX_CREDITS,
+} from "lib/schedule";
 import { sameSchedule, usePlanner } from "./PlannerProvider";
 import Tooltip from "../Tooltip";
 import TimetableBoard from "./TimetableBoard";
@@ -123,7 +127,14 @@ const ChosenBoard = () => {
         {optionIndex >= 0
           ? t("board.preview", { number: optionIndex + 1 })
           : t("board.notInOptions")}
-        {credits > 0 && ` · ${t("board.credits", { credits })}`}
+        {credits > 0 && " · "}
+        {credits > MAX_CREDITS ? (
+          <span className="text-soldout">
+            {t("board.overCredits", { credits, max: MAX_CREDITS })}
+          </span>
+        ) : (
+          credits > 0 && t("board.credits", { credits })
+        )}
       </p>
     </div>
   );

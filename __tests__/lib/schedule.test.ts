@@ -558,3 +558,59 @@ describe("generateSchedule() edge cases", () => {
     expect(capped.schedules).toStrictEqual(full.schedules.slice(0, 100));
   });
 });
+
+describe("generateSchedule() - credit limit", () => {
+  // One course per day so no two classes clash.
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+  const course = (index: number, credits: number[]): [string, CourseObject] => {
+    const id = `CR${index}`;
+    const classes = credits.map((credit, group): [string, ClassObject] => [
+      `${id}0${group}`,
+      {
+        id: `${id}0${group}`,
+        courseID: id,
+        courseName: id,
+        date: [days[index]],
+        startPeriod: [1 + group * 4],
+        periodsCount: [3],
+        location: ["A1.109"],
+        lecturer: ["-"],
+        credits: String(credit),
+        isActive: true,
+      },
+    ]);
+    return [id, { id, name: id, classesMap: new Map(classes) }];
+  };
+
+  it("keeps timetables of up to 25 credits", () => {
+    const coursesMap: CoursesMap = new Map(
+      [4, 4, 4, 4, 4, 4, 1].map((credits, index) => course(index, [credits]))
+    );
+    const result = generateSchedule(coursesMap, false, 0);
+    expect(result.schedules).toHaveLength(1);
+    expect(result).toMatchObject({ isOverCredits: false, minCredits: 25 });
+  });
+
+  it("gives no timetable over 25 credits and says by how much", () => {
+    const coursesMap: CoursesMap = new Map(
+      [4, 4, 4, 4, 4, 4, 2].map((credits, index) => course(index, [credits]))
+    );
+    const result = generateSchedule(coursesMap, false, 0);
+    expect(result.schedules).toHaveLength(0);
+    expect(result).toMatchObject({ isOverCredits: true, minCredits: 26 });
+  });
+
+  it("drops only the groups that push the total over 25", () => {
+    const coursesMap: CoursesMap = new Map([
+      ...[4, 4, 4, 4, 4, 4].map((credits, index) => course(index, [credits])),
+      course(6, [1, 3]),
+    ]);
+    const result = generateSchedule(coursesMap, false, 0);
+    expect(result.isOverCredits).toBe(false);
+    expect(result.schedules).toHaveLength(1);
+    expect(result.schedules[0]).toContainEqual({
+      courseKey: "CR6",
+      classKey: "CR600",
+    });
+  });
+});

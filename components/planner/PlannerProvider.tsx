@@ -60,6 +60,8 @@ interface PlannerValue {
   schedules: Schedule[];
   hasAnyActive: boolean;
   isTruncated: boolean;
+  isOverCredits: boolean;
+  minCredits: number;
   selectedSchedule: Schedule | null;
   selectSchedule: (schedule: Schedule | null) => void;
   keepOnly: (schedule: Schedule) => void;
@@ -162,17 +164,18 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }, [coursesMap, selectedSchedule, settings, isHydrated]);
 
   const deferredCoursesMap = useDeferredValue(coursesMap);
-  const { schedules, hasAnyActive, isTruncated } = useMemo(
-    () =>
-      generateSchedule(
-        deferredCoursesMap,
-        settings.noAdjacent,
-        settings.minFreeDays,
-        MAX_SCHEDULES,
-        settings.avoidCampusMove
-      ),
-    [deferredCoursesMap, settings]
-  );
+  const { schedules, hasAnyActive, isTruncated, isOverCredits, minCredits } =
+    useMemo(
+      () =>
+        generateSchedule(
+          deferredCoursesMap,
+          settings.noAdjacent,
+          settings.minFreeDays,
+          MAX_SCHEDULES,
+          settings.avoidCampusMove
+        ),
+      [deferredCoursesMap, settings]
+    );
 
   // Drop a chosen timetable whose classes were deleted.
   useEffect(() => {
@@ -336,6 +339,8 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     schedules,
     hasAnyActive,
     isTruncated,
+    isOverCredits,
+    minCredits,
     selectedSchedule,
     selectSchedule: setSelectedSchedule,
     keepOnly,
