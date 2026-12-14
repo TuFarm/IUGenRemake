@@ -1,4 +1,4 @@
-import { BG_COLOR_PALETTE } from "../pages/index";
+import { COURSE_COLORS } from "./colors";
 import { ClassObject, CoursesMap } from "./classInput";
 import { getActiveClasses } from "./courseAndClassUtils";
 
@@ -78,7 +78,7 @@ export function _checkClassCollision({
   noAdjacent,
   minFreeDays,
 }: CheckClassCollisionParams) {
-  const serialTimeline: number[][] = [];
+  const sessions: Session[] = [];
 
   for (let classID of schedule) {
     const classObject = coursesMap
@@ -90,81 +90,103 @@ export function _checkClassCollision({
         `Invalid ClassObject reference: ${classID.courseKey} - ${classID.classKey}`
       );
 
-    serialTimeline.push(..._serializeClassTime(classObject));
+    sessions.push(..._toSessions(classObject));
   }
 
-  serialTimeline.sort((a, b) => {
-    return a[0] > b[0] ? 1 : -1;
-  });
+  for (let i = 0; i < sessions.length; i++) {
+    for (let j = i + 1; j < sessions.length; j++) {
+      const a = sessions[i];
+      const b = sessions[j];
+      // Sessions in different parts of the semester never meet.
+      if (a.from > b.to || b.from > a.to) continue;
 
-  // 2 adjacent subjects: give low minus points. (e.g. -1)
-  // 3 adjacent subjects: give high minus points. (e.g. -6)
+      // check collision
+      if (a.start < b.end && b.start < a.end) return false;
 
-  for (let i = 0; i < serialTimeline.length - 1; i++) {
-    // check collision
-    if (serialTimeline[i][1] > serialTimeline[i + 1][0]) return false;
-
-    // 2 adjacent subjects and 3 adjacent subjects
-    if (noAdjacent && serialTimeline[i][1] == serialTimeline[i + 1][0])
-      return false;
-  }
-
-  // Free days: give bonus points. (e.g. +1)
-  if (minFreeDays) {
-    let checkFreeDay = -1;
-    let freeDayCounter = 0;
-    for (let i = 0; i < serialTimeline.length; i++) {
-      const hasClassDay = ~~(serialTimeline[i][0] / PERIODS_PER_DAY);
-
-      if (hasClassDay - checkFreeDay > 1)
-        freeDayCounter += hasClassDay - checkFreeDay - 1;
-      checkFreeDay = hasClassDay;
+      // 2 adjacent subjects and 3 adjacent subjects
+      if (noAdjacent && (a.end == b.start || b.end == a.start)) return false;
     }
+  }
 
-    freeDayCounter += 5 - checkFreeDay; // add the remaining free days of the week
+  // Free days are counted from Monday to Saturday.
+  if (minFreeDays) {
+    const classDays = new Set(
+      sessions.map((session) => ~~(session.start / PERIODS_PER_DAY))
+    );
+    let freeDayCounter = 0;
+    for (let day = 0; day < 6; day++) {
+      if (!classDays.has(day)) freeDayCounter++;
+    }
     if (freeDayCounter < minFreeDays) return false;
   }
 
   return true;
 }
 
+interface Session {
+  start: number; // serialized period, see _serializeClassTime()
+  end: number;
+  from: number; // first and last day of the session's date range
+  to: number;
+}
+
+// Parses an Edusoft date range "dd/mm/yyyy--dd/mm/yyyy" into day numbers.
+export function _parseDateRange(dateRange?: string): [number, number] {
+  const dates = (dateRange ?? "").split("--").map((dateStr) => {
+    const [day, month, year] = dateStr.trim().split("/").map(Number);
+    return Date.UTC(year, month - 1, day) / 86400000;
+  });
+  if (dates.length != 2 || dates.some(isNaN)) return [-Infinity, Infinity];
+  return [dates[0], dates[1]];
+}
+
+function _toSessions(classObject: ClassObject): Session[] {
+  return _serializeClassTime(classObject).map(([start, end], index) => {
+    const [from, to] = _parseDateRange(classObject.dateRanges?.[index]);
+    return { start, end, from, to };
+  });
+}
+
+// Stop early so many checked classes can't freeze the page.
+export const MAX_SCHEDULES = 2000;
+
 export function generateSchedule(
   coursesMap: CoursesMap,
   noAdjacent: boolean = true,
-  minFreeDays: number = 1
+  minFreeDays: number = 1,
+  maxSchedules: number = MAX_SCHEDULES
 ) {
-  let iterSchedules: Schedules = [[]];
-  let hasAnyActive = false;
+  const courses: { courseKey: string; classKeys: string[] }[] = [];
   coursesMap.forEach((courseObject, courseKey) => {
-    const activeClassesMap = getActiveClasses(courseObject);
-    if (!activeClassesMap.size) return;
-    hasAnyActive = true;
-    const nextIterSchedules: Schedules = [];
-
-    activeClassesMap.forEach((_, classKey) => {
-      for (const interSchedule of iterSchedules) {
-        const schedule: Schedule = [...interSchedule, { courseKey, classKey }];
-        if (
-          _checkClassCollision({
-            coursesMap,
-            schedule,
-            noAdjacent,
-            minFreeDays,
-          })
-        ) {
-          nextIterSchedules.push(schedule);
-        }
-      }
-    });
-
-    iterSchedules = [...nextIterSchedules];
+    const classKeys = Array.from(getActiveClasses(courseObject).keys());
+    if (classKeys.length) courses.push({ courseKey, classKeys });
   });
+  const hasAnyActive = courses.length > 0;
 
-  if (iterSchedules.length == 0 || iterSchedules[0].length == 0) {
-    return { schedules: [], hasAnyActive };
-  } else {
-    return { schedules: iterSchedules, hasAnyActive };
-  }
+  // Depth-first from the last course, which keeps the order of the previous
+  // breadth-first generator: the last course's classes vary the slowest.
+  const schedules: Schedules = [];
+  let isTruncated = false;
+  const search = (level: number, partialSchedule: Schedule) => {
+    if (level < 0) {
+      if (schedules.length >= maxSchedules) isTruncated = true;
+      else schedules.push(partialSchedule);
+      return;
+    }
+    const { courseKey, classKeys } = courses[level];
+    for (const classKey of classKeys) {
+      if (isTruncated) return;
+      const schedule: Schedule = [{ courseKey, classKey }, ...partialSchedule];
+      if (
+        _checkClassCollision({ coursesMap, schedule, noAdjacent, minFreeDays })
+      ) {
+        search(level - 1, schedule);
+      }
+    }
+  };
+  if (hasAnyActive) search(courses.length - 1, []);
+
+  return { schedules, hasAnyActive, isTruncated };
 }
 
 export function mapToCompleteSchedule(
@@ -183,7 +205,7 @@ export function mapToCompleteSchedule(
 
     return {
       classObject,
-      color: courseObject.color ?? BG_COLOR_PALETTE[0],
+      color: courseObject.color ?? COURSE_COLORS[0],
     } as CompleteClass;
   });
 }
@@ -194,9 +216,9 @@ export function mapColor(coursesMap: CoursesMap) {
   for (const [courseKey, courseObject] of coursesMap) {
     newMap.set(courseKey, {
       ...courseObject,
-      color: BG_COLOR_PALETTE[colorCounter],
+      color: COURSE_COLORS[colorCounter],
     });
-    colorCounter = (colorCounter + 1) % BG_COLOR_PALETTE.length;
+    colorCounter = (colorCounter + 1) % COURSE_COLORS.length;
   }
   return newMap;
 }

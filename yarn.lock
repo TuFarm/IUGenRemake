@@ -507,6 +507,16 @@
     minimatch "^3.1.2"
     strip-json-comments "^3.1.1"
 
+"@fontsource/barlow-semi-condensed@5.0.8":
+  version "5.0.8"
+  resolved "https://registry.yarnpkg.com/@fontsource/barlow-semi-condensed/-/barlow-semi-condensed-5.0.8.tgz#975913b0ab69f66ea390550fc3532c968c26b0f7"
+  integrity sha512-kGNJyPArV7nrE1s8fkC6GSbocpXbvUOp6FNghlgIyjdCt6or2k8WsaH7nRu7Lzx74SAsmwHWC8ye/8Ji8czD+w==
+
+"@fontsource/be-vietnam-pro@5.0.8":
+  version "5.0.8"
+  resolved "https://registry.yarnpkg.com/@fontsource/be-vietnam-pro/-/be-vietnam-pro-5.0.8.tgz#62db939c59cfc19a9772d8bdb1d98facd91f5f35"
+  integrity sha512-SHH6pPOMiMZyoBXU4dxg6ODysB0BadVC5Pbg/KY8m7+WEITIthyzEfZYbJf9k/EvilP7qw6k6ETXTUmE5Du+TA==
+
 "@headlessui/react@^1.6.6":
   version "1.6.6"
   resolved "https://registry.yarnpkg.com/@headlessui/react/-/react-1.6.6.tgz#3073c066b85535c9d28783da0a4d9288b5354d0c"
@@ -2684,6 +2694,11 @@ html-escaper@^2.0.0:
   version "2.0.2"
   resolved "https://registry.npmjs.org/html-escaper/-/html-escaper-2.0.2.tgz"
   integrity sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==
+
+html-to-image@1.11.11:
+  version "1.11.11"
+  resolved "https://registry.yarnpkg.com/html-to-image/-/html-to-image-1.11.11.tgz#c0f8a34dc9e4b97b93ff7ea286eb8562642ebbea"
+  integrity sha512-9gux8QhvjRO/erSnDPv28noDZcPZmYE7e1vFsBLKLlRlKDSqNJYebj6Qz1TGd5lsRV+X+xYyjCKjuZdABinWjA==
 
 http-proxy-agent@^5.0.0:
   version "5.0.0"

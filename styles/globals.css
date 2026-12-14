@@ -2,27 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
-@media (prefers-reduced-motion: no-preference) {
+@layer base {
   html {
-    scroll-behavior: smooth;
+    overflow-y: scroll;
+    background: #eef2f7;
+    color: #0f1b33;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: #b8c4d8 #eef2f7;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background: #f2c230;
+    color: #0f1b33;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef2f7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b8c4d8;
+    border: 3px solid #eef2f7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f2c230;
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    caret-color: #0a3a82;
+  }
+
+  a {
+    text-underline-offset: 3px;
   }
 }
 
-html {
-  overflow-y: scroll;
-}
-
-.animate-in-out {
-  opacity: 0;
-  animation: inOut 0.3s ease-out calc(var(--order) * 0.15s + 0.2s) forwards;
-}
-
-@keyframes inOut {
-  0% {
-    transform: translateY(0.8rem);
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
-  100% {
+}
+
+/* Options and board cells update in place when the timetable changes. */
+@keyframes flip-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(-3px);
+  }
+  to {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flip-in {
+    animation: flip-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-board,
+  .print-board * {
+    visibility: visible;
+  }
+
+  .print-board {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-hide {
+    display: none !important;
   }
 }

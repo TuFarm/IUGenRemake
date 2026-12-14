@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:40:33+00:00",
+  "title": "Design System: IUHaha",
+  "extensions": {
+    "colorMeta": {
+      "enamel": {
+        "role": "primary",
+        "displayName": "Station Enamel",
+        "canonical": "#0A3A82",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "enamel-deep": {
+        "role": "primary",
+        "displayName": "Night Enamel",
+        "canonical": "#072C63",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "enamel-line": {
+        "role": "primary",
+        "displayName": "Plate Rule",
+        "canonical": "#2B5296",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "enamel-soft": {
+        "role": "primary",
+        "displayName": "Plate Keyline",
+        "canonical": "#3E64A6",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "enamel-muted": {
+        "role": "primary",
+        "displayName": "Faded Lettering",
+        "canonical": "#9FB4DA",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "enamel-frost": {
+        "role": "primary",
+        "displayName": "Frost Lettering",
+        "canonical": "#C9D6EE",
+        "tonalRamp": [
+          "#051F47",
+          "#072C63",
+          "#0A3A82",
+          "#2B5296",
+          "#3E64A6",
+          "#9FB4DA",
+          "#C9D6EE",
+          "#E6ECF7"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#F2C230",
+        "tonalRamp": [
+          "#4E431F",
+          "#7D6724",
+          "#AC8B29",
+          "#D6AC2D",
+          "#F2C230",
+          "#F7D778",
+          "#FAEAB7",
+          "#FDF8E6"
+        ]
+      },
+      "signal-deep": {
+        "role": "secondary",
+        "displayName": "Signal Ochre",
+        "canonical": "#B88A00",
+        "tonalRamp": [
+          "#3D3211",
+          "#604B0C",
+          "#836407",
+          "#A37B03",
+          "#B88A00",
+          "#D1B359",
+          "#E6D6A6",
+          "#F6F1E0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#EEF2F7",
+        "tonalRamp": [
+          "#4D515B",
+          "#7B7F88",
+          "#A9ADB4",
+          "#D2D6DC",
+          "#EEF2F7",
+          "#F4F7FA",
+          "#F9FAFC",
+          "#FDFDFE"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#F6F8FB",
+        "tonalRamp": [
+          "#4F535C",
+          "#7F828A",
+          "#AFB1B7",
+          "#D9DCE0",
+          "#F6F8FB",
+          "#F9FAFC",
+          "#FCFDFE",
+          "#FEFEFF"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#52555D",
+          "#84868C",
+          "#B5B6BA",
+          "#E1E2E3",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#0F1B33",
+        "tonalRamp": [
+          "#0A1020",
+          "#0C1426",
+          "#0D162B",
+          "#0E1930",
+          "#0F1B33",
+          "#636B7A",
+          "#ABAFB8",
+          "#E2E4E7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4A5A78",
+        "tonalRamp": [
+          "#1C2335",
+          "#293348",
+          "#36435B",
+          "#42516C",
+          "#4A5A78",
+          "#8994A7",
+          "#C0C5D0",
+          "#E9EBEF"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#5B6982",
+        "tonalRamp": [
+          "#212838",
+          "#323A4D",
+          "#424D62",
+          "#515E75",
+          "#5B6982",
+          "#949EAE",
+          "#C6CAD3",
+          "#EBEDF0"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DCE3EE",
+        "tonalRamp": [
+          "#484C58",
+          "#727883",
+          "#9CA2AE",
+          "#C3C9D4",
+          "#DCE3EE",
+          "#E8EDF4",
+          "#F3F5F9",
+          "#FBFCFD"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#B8C4D8",
+        "tonalRamp": [
+          "#3D4352",
+          "#606878",
+          "#838D9E",
+          "#A3AEC1",
+          "#B8C4D8",
+          "#D1D9E6",
+          "#E6EAF1",
+          "#F6F8FA"
+        ]
+      },
+      "soldout": {
+        "role": "tertiary",
+        "displayName": "Sold-out Red",
+        "canonical": "#C8312B",
+        "tonalRamp": [
+          "#42171E",
+          "#681E22",
+          "#8E2625",
+          "#B12D29",
+          "#C8312B",
+          "#DB7975",
+          "#ECB7B5",
+          "#F8E6E6"
+        ]
+      },
+      "course-1": {
+        "role": "tertiary",
+        "displayName": "Course Sky",
+        "canonical": "#7FB3F5",
+        "tonalRamp": [
+          "#2C3E5A",
+          "#446086",
+          "#5B81B3",
+          "#719FDA",
+          "#7FB3F5",
+          "#ACCEF8",
+          "#D2E4FC",
+          "#F0F6FE"
+        ]
+      },
+      "course-2": {
+        "role": "tertiary",
+        "displayName": "Course Coral",
+        "canonical": "#F59A8E",
+        "tonalRamp": [
+          "#4F373B",
+          "#7E5353",
+          "#AE6F6B",
+          "#D98980",
+          "#F59A8E",
+          "#F8BDB6",
+          "#FCDCD7",
+          "#FEF3F1"
+        ]
+      },
+      "course-3": {
+        "role": "tertiary",
+        "displayName": "Course Mint",
+        "canonical": "#8FD3B5",
+        "tonalRamp": [
+          "#304847",
+          "#4C7066",
+          "#669786",
+          "#7FBBA2",
+          "#8FD3B5",
+          "#B6E2CF",
+          "#D8F0E5",
+          "#F2FAF6"
+        ]
+      },
+      "course-4": {
+        "role": "tertiary",
+        "displayName": "Course Lilac",
+        "canonical": "#C7B3F0",
+        "tonalRamp": [
+          "#413E59",
+          "#686084",
+          "#8E81AF",
+          "#B09FD6",
+          "#C7B3F0",
+          "#DBCEF5",
+          "#EBE4FA",
+          "#F8F6FD"
+        ]
+      },
+      "course-5": {
+        "role": "tertiary",
+        "displayName": "Course Apricot",
+        "canonical": "#F7B267",
+        "tonalRamp": [
+          "#503E30",
+          "#805F40",
+          "#AF804F",
+          "#DA9E5E",
+          "#F7B267",
+          "#FACD9C",
+          "#FCE4CA",
+          "#FEF6ED"
+        ]
+      },
+      "course-6": {
+        "role": "tertiary",
+        "displayName": "Course Ice",
+        "canonical": "#9ED8E8",
+        "tonalRamp": [
+          "#354956",
+          "#537280",
+          "#719BAA",
+          "#8CC0CF",
+          "#9ED8E8",
+          "#C0E6F0",
+          "#DDF1F7",
+          "#F3FAFC"
+        ]
+      },
+      "course-7": {
+        "role": "tertiary",
+        "displayName": "Course Lime",
+        "canonical": "#D9E37A",
+        "tonalRamp": [
+          "#474C35",
+          "#707849",
+          "#9AA25D",
+          "#C0C96E",
+          "#D9E37A",
+          "#E6EDA9",
+          "#F2F5D0",
+          "#FAFCEF"
+        ]
+      },
+      "course-8": {
+        "role": "tertiary",
+        "displayName": "Course Rose",
+        "canonical": "#E8A6C9",
+        "tonalRamp": [
+          "#4B3A4D",
+          "#785970",
+          "#A57894",
+          "#CD94B4",
+          "#E8A6C9",
+          "#F0C5DC",
+          "#F7E0EC",
+          "#FCF4F9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title on the Read surface (docs), in enamel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The options count, tabular, in enamel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plate titles and docs section headings (docs adds uppercase, 0.12em)."
+      },
+      "section-label": {
+        "displayName": "Section label",
+        "purpose": "Uppercase heading of a work section or a field label, in soft ink; it is the heading itself, nothing larger sits under it."
+      },
+      "board-label": {
+        "displayName": "Board label",
+        "purpose": "Day headers on the plate (yellow), HẾT stamp, language toggle; table column headers use it at 600 with 0.04em."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Every class-row value: codes, counts, periods, rooms, tabular. Weights 500 to 700 only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface prose, buttons, notices; hints at 0.75rem."
+      },
+      "body-long": {
+        "displayName": "Body long",
+        "purpose": "Docs prose, max 65ch."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-keyline",
+        "value": "inset 0 0 0 5px #0A3A82, inset 0 0 0 6px #3E64A6",
+        "purpose": "Enamel-sign keyline inset 5px from the board plate edge. A line, not elevation."
+      },
+      {
+        "name": "sticky-header-rule",
+        "value": "inset 0 -1px 0 #0A3A82",
+        "purpose": "Keeps the enamel rule under the sticky classes-table header. A line, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "flip-in",
+        "value": "flip-in 0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Board blocks, notices and the import prompt settle in place from opacity 0.35 and -3px; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "state-color",
+        "value": "color, background-color, border-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover and active colour changes on buttons and links; no movement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-compact",
+        "value": "460px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Enamel fill for the main action on paper (Add classes, Merge, Back to planner).",
+      "html": "<button class=\"ds-btn-primary\">Thêm lớp</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#0A3A82;color:#fff;border:0;border-radius:0;padding:10px 20px;font:600 14px/20px 'Be Vietnam Pro', system-ui, sans-serif;cursor:pointer;transition:background-color .15s} .ds-btn-primary:hover{background:#072C63} .ds-btn-primary:focus-visible{outline:2px solid #F2C230;outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary choice beside a primary button on paper.",
+      "html": "<button class=\"ds-btn-outline\">Thay thế</button>",
+      "css": ".ds-btn-outline{background:#fff;color:#0A3A82;border:1px solid #0A3A82;border-radius:0;padding:8px 16px;font:600 14px/20px 'Be Vietnam Pro', system-ui, sans-serif;cursor:pointer;transition:background-color .15s} .ds-btn-outline:hover{background:#EEF2F7} .ds-btn-outline:focus-visible{outline:2px solid #F2C230;outline-offset:2px}"
+    },
+    {
+      "name": "Plate Tool",
+      "kind": "button",
+      "refersTo": "button-plate-tool",
+      "description": "Bordered tool on the enamel plate or shell (PNG, .ics, Print, Import).",
+      "html": "<div style=\"background:#0A3A82;padding:12px\"><button class=\"ds-btn-tool\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M5.75 2a.75.75 0 01.75.75V4h7V2.75a.75.75 0 011.5 0V4h.25A2.75 2.75 0 0118 6.75v8.5A2.75 2.75 0 0115.25 18H4.75A2.75 2.75 0 012 15.25v-8.5A2.75 2.75 0 014.75 4H5V2.75A.75.75 0 015.75 2zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75z\" clip-rule=\"evenodd\"/></svg>Lịch .ics</button></div>",
+      "css": ".ds-btn-tool{display:inline-flex;align-items:center;gap:4px;background:transparent;color:#fff;border:1px solid #3E64A6;border-radius:0;padding:6px 8px;font:500 12px/16px 'Be Vietnam Pro', system-ui, sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s} .ds-btn-tool:hover{border-color:#C9D6EE;background:#072C63} .ds-btn-tool:focus-visible{outline:2px solid #F2C230;outline-offset:2px}"
+    },
+    {
+      "name": "Choose Control",
+      "kind": "button",
+      "refersTo": "button-choose",
+      "description": "Signal-yellow control that leads the plate toolbar: Choose this option / Chosen.",
+      "html": "<div style=\"background:#0A3A82;padding:12px\"><button class=\"ds-btn-choose\">Chọn phương án này</button></div>",
+      "css": ".ds-btn-choose{display:inline-flex;align-items:center;gap:4px;background:#F2C230;color:#0F1B33;border:1px solid #F2C230;border-radius:0;padding:6px 8px;font:700 12px/16px 'Be Vietnam Pro', system-ui, sans-serif;cursor:pointer;transition:background-color .15s} .ds-btn-choose:hover{background:#fff} .ds-btn-choose:focus-visible{outline:2px solid #F2C230;outline-offset:2px}"
+    },
+    {
+      "name": "Paste Field",
+      "kind": "input",
+      "refersTo": "input-paste",
+      "description": "Square white field headed by an uppercase section label.",
+      "html": "<label class=\"ds-label\" for=\"ds-paste\">Dán bảng môn học từ Edusoft</label><textarea id=\"ds-paste\" class=\"ds-input\" rows=\"2\" placeholder=\"Bôi đen các dòng trong bảng Đăng ký môn học trên Edusoft, Ctrl+C rồi dán vào đây\"></textarea>",
+      "css": ".ds-label{display:block;margin-bottom:8px;font:600 15px/20px 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4A5A78} .ds-input{display:block;width:100%;min-height:52px;background:#fff;color:#0F1B33;border:1px solid #B8C4D8;border-radius:0;padding:10px 12px;font:400 14px/20px 'Be Vietnam Pro', system-ui, sans-serif;caret-color:#0A3A82;outline:none} .ds-input::placeholder{color:#5B6982} .ds-input:focus{border-color:#0A3A82;box-shadow:0 0 0 1px #0A3A82}"
+    },
+    {
+      "name": "Shell Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Enamel bar with the wordmark and Planner/Docs links; the active link is underlined in signal.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-wordmark\">IU<span>Haha</span></span><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Xếp lịch</a><a href=\"#\" class=\"ds-nav-link\">Hướng dẫn</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;background:#0A3A82;padding:0 28px;height:56px} .ds-wordmark{font:700 28px/1 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;color:#fff;letter-spacing:.01em} .ds-wordmark span{color:#F2C230} .ds-nav-link{display:flex;align-items:center;height:56px;box-sizing:border-box;border-bottom:2px solid transparent;color:#C9D6EE;text-decoration:none;font:500 14px/20px 'Be Vietnam Pro', system-ui, sans-serif;transition:color .15s} .ds-nav-link:hover{color:#fff} .ds-nav-link[aria-current=page]{color:#fff;border-bottom-color:#F2C230} .ds-nav-link:focus-visible{outline:2px solid #F2C230;outline-offset:2px}"
+    },
+    {
+      "name": "HẾT Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-soldout",
+      "description": "Sold-out mark on a full class's remaining-seats cell; the only use of red.",
+      "html": "<span class=\"ds-stamp\">Hết</span>",
+      "css": ".ds-stamp{display:inline-block;border:1.5px solid #C8312B;color:#C8312B;padding:0 4px;font:700 13px/16px 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Course Header Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Course row in the classes table: flat colour chip, code in enamel, name in ink, credits in soft ink.",
+      "html": "<div class=\"ds-course\"><span class=\"ds-chip\" style=\"background:#7FB3F5\"></span><b>PE018IU</b><span class=\"ds-cname\">History of Vietnamese Communist Party</span><span class=\"ds-cred\">2 tín chỉ</span></div>",
+      "css": ".ds-course{display:flex;align-items:baseline;gap:8px;background:#F6F8FB;border-bottom:1px solid #DCE3EE;padding:8px} .ds-chip{width:12px;height:12px;align-self:center;flex:none} .ds-course b{font:700 15px/20px 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;font-variant-numeric:tabular-nums;color:#0A3A82} .ds-cname{font:600 14px/20px 'Be Vietnam Pro', system-ui, sans-serif;color:#0F1B33} .ds-cred{font:500 14px/20px 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;color:#4A5A78}"
+    },
+    {
+      "name": "Mini Board",
+      "kind": "card",
+      "refersTo": "mini-board",
+      "description": "Numbered option in the edge-to-edge options strip; the selected one is ringed in signal yellow.",
+      "html": "<div style=\"display:flex\"><button class=\"ds-mini\"><span class=\"ds-mini-n\">#01</span><span class=\"ds-mini-g\"><i style=\"left:1px;top:0;height:33%;background:#F59A8E\"></i><i style=\"left:calc(100%/7 + 1px);top:0;height:33%;background:#8FD3B5\"></i><i style=\"left:calc(500%/7 + 1px);top:33%;height:17%;background:#7FB3F5\"></i></span></button><button class=\"ds-mini\" aria-pressed=\"true\"><span class=\"ds-mini-n\">#02</span><span class=\"ds-mini-g\"><i style=\"left:1px;top:0;height:33%;background:#F59A8E\"></i><i style=\"left:calc(400%/7 + 1px);top:0;height:25%;background:#C7B3F0\"></i></span></button></div>",
+      "css": ".ds-mini{position:relative;display:block;width:120px;margin:0 -1px -1px 0;background:#fff;border:1px solid #B8C4D8;border-radius:0;padding:6px;text-align:left;cursor:pointer} .ds-mini:hover{z-index:1;border-color:#0A3A82} .ds-mini[aria-pressed=true]{z-index:2;outline:3px solid #F2C230;outline-offset:-3px} .ds-mini:focus-visible{outline:2px solid #F2C230;outline-offset:2px} .ds-mini-n{display:block;font:700 14px/1 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;font-variant-numeric:tabular-nums;color:#0A3A82} .ds-mini[aria-pressed=true] .ds-mini-n{color:#0F1B33} .ds-mini-g{position:relative;display:block;margin-top:4px;height:64px;background-color:#EEF2F7;background-image:linear-gradient(90deg,#DCE3EE 1px,transparent 1px);background-size:calc(100%/7) 100%} .ds-mini-g i{position:absolute;width:calc(100%/7 - 2px)}"
+    },
+    {
+      "name": "Timetable Board",
+      "kind": "custom",
+      "refersTo": "board-plate",
+      "description": "The one reversed enamel plate: keyline inset, yellow day labels, flat course blocks with ink lettering.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-board-h\"><b>Thời khóa biểu đã chọn</b><span>Phương án #2 · 13 tín chỉ</span></div><div class=\"ds-board-g\"><span></span><span class=\"ds-d\">T2</span><span class=\"ds-d\">T3</span><span class=\"ds-d\">T4</span><span class=\"ds-p\">1<small>8h00</small></span><span class=\"ds-blk\" style=\"background:#F59A8E;grid-row:span 2\">Algorithms &amp; Data Structures<small>01 · A2.401</small></span><span class=\"ds-blk\" style=\"background:#8FD3B5\">Calculus 1<small>03 · A2.205</small></span><span></span><span class=\"ds-p\">2<small>8h50</small></span><span></span><span></span></div></div>",
+      "css": ".ds-board{background:#0A3A82;color:#fff;padding:16px;box-shadow:inset 0 0 0 5px #0A3A82,inset 0 0 0 6px #3E64A6;width:360px} .ds-board-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px} .ds-board-h b{font:700 20px/1.25 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif} .ds-board-h span{font:600 14px/20px 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2C230} .ds-board-g{display:grid;grid-template-columns:2.6rem repeat(3,1fr);grid-template-rows:1.75rem repeat(2,minmax(2.1rem,auto));margin-top:12px;border-left:1px solid #2B5296;border-top:1px solid #2B5296} .ds-board-g>span{border-right:1px solid #2B5296;border-bottom:1px solid #2B5296} .ds-d{display:flex;align-items:center;padding:0 6px;font:700 12px/1 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2C230} .ds-p{display:flex;flex-direction:column;align-items:flex-end;padding:2px 4px 0 0;font:600 14px/1 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;font-variant-numeric:tabular-nums} .ds-p small{margin-top:2px;font-size:10px;color:#9FB4DA} .ds-board-g>.ds-blk{margin:1px;border:0;padding:4px 6px;color:#0F1B33;font:600 13px/1.1 'Barlow Semi Condensed', 'Be Vietnam Pro', system-ui, sans-serif;display:flex;flex-direction:column;gap:2px} .ds-blk small{font-size:11px;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Station Timetable Board",
+    "overview": "IUHaha is set like the enamel departure board at ga Sài Gòn (Bảng giờ tàu). Columns are fixed and never move; each class is a service, a full class is a sold-out train, and the chosen timetable is a single reversed IU-blue plate with white and signal-yellow lettering standing on a light working screen. Everything else is paper, white sheets and 1px hairlines, dense enough to read Edusoft's sixteen columns on a laptop at a glance.\n\nThe system is flat, square and ruled. There are no rounded corners and no elevation; depth comes only from reversal (blue plate against cool paper) and from line weight (hairline, strong hairline, enamel rule). Numbers, codes, periods and counts are set in a semi-condensed face with tabular figures, the way a station board sets its times; prose is set in a Vietnamese-native sans. Colour carries meaning, never decoration: blue is the shell and the plate, yellow marks headings on the plate and whatever is selected, red means a class is full, and each course owns one flat colour used identically wherever it appears.\n\nThe previous IUGen look (sky and indigo, rounded cards, soft shadows) is not a reference for this world.",
+    "keyCharacteristics": [
+      "One reversed enamel plate per screen; the rest is a light working surface.",
+      "Square corners everywhere (0px), 1px hairline rules, no drop shadows.",
+      "Barlow Semi Condensed with tabular figures for every code, period and count; Be Vietnam Pro for prose.",
+      "Signal yellow for plate headings and the selected or active state; sold-out red only on full classes.",
+      "One flat, unmodulated colour per course, the same in the table chip, the board and the mini boards.",
+      "Cells update in place with a short flip; layout never reflows to animate."
+    ],
+    "rules": [
+      {
+        "name": "The One Plate Rule",
+        "body": "A screen carries one reversed enamel plate (the chosen board on the planner, the period table on docs) besides the shell bar. A second blue block on the same screen breaks the board.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sold-out Only Rule",
+        "body": "Sold-out red appears only on a full class. Errors, destructive actions and warnings are set in ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Course, One Colour Rule",
+        "body": "A course keeps one flat colour from `course-1..8` everywhere it appears. No gradients, tints or alternate shades of a course colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Any number, code, period or count is set in Barlow Semi Condensed with tabular figures so columns align like a printed board. Day names and lecturer names are prose and stay in Be Vietnam Pro.",
+        "section": "typography"
+      },
+      {
+        "name": "The Edusoft Label Rule",
+        "body": "In Vietnamese, table column headers use Edusoft's exact labels and order; the board face sets them in uppercase, never renamed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Enamel Is Flat Rule",
+        "body": "No drop, ambient or hover shadows. If something needs to stand apart, reverse it or rule it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every corner square (0px) and every frame a 1px line.",
+      "Do set codes, periods, counts and option numbers in Barlow Semi Condensed with tabular figures.",
+      "Do give each course one flat colour from the eight-colour set and use it unchanged in the table chip, board and mini boards.",
+      "Do reserve signal yellow for plate headings, the selected or active state and the Choose control.",
+      "Do mark a full class with the HẾT stamp in sold-out red and dim its row to faint ink.",
+      "Do update board and option cells in place with the flip motion, gated on reduced motion.",
+      "Do keep Edusoft's column order and Vietnamese labels in the classes table."
+    ],
+    "donts": [
+      "Don't add rounded corners, drop shadows or hover lift; the only box-shadows are inset keylines.",
+      "Don't put a second reversed enamel plate on a screen that already has one.",
+      "Don't use sold-out red for errors, warnings or delete actions.",
+      "Don't use signal yellow as body text on paper or as a decorative fill.",
+      "Don't shade, tint or gradient a course colour.",
+      "Don't set Barlow Semi Condensed at 400; only 500, 600 and 700 are loaded.",
+      "Don't reuse the old IUGen sky/indigo palette, rounded cards or the official IU logo."
+    ]
+  }
+}

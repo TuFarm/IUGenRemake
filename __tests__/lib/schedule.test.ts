@@ -1,6 +1,11 @@
-import { CoursesMap, parseClassInput } from "lib/classInput";
+import {
+  ClassObject,
+  CourseObject,
+  CoursesMap,
+  parseClassInput,
+} from "lib/classInput";
 import { toggleClassState } from "lib/courseAndClassUtils";
-import { BG_COLOR_PALETTE } from "pages/index";
+import { COURSE_COLORS } from "lib/colors";
 import {
   ClassID,
   generateSchedule,
@@ -320,8 +325,8 @@ describe("Schedule Generator", () => {
       ]);
 
       expect(completeSchedule.length).toBe(2);
-      expect(completeSchedule[0].color).toMatch(BG_COLOR_PALETTE[0]); // Default color
-      expect(completeSchedule[1].color).toMatch(BG_COLOR_PALETTE[0]); // Default color
+      expect(completeSchedule[0].color).toMatch(COURSE_COLORS[0]); // Default color
+      expect(completeSchedule[1].color).toMatch(COURSE_COLORS[0]); // Default color
       expect(completeSchedule[0].classObject).toBe(C10101);
       expect(completeSchedule[1].classObject).toBe(C201);
     });
@@ -342,8 +347,8 @@ describe("Schedule Generator", () => {
         if (courseObject.color) colorArray.push(courseObject.color);
       }
       expect(colorArray.length).toEqual(2);
-      expect(colorArray[0]).toMatch(BG_COLOR_PALETTE[0]);
-      expect(colorArray[1]).toMatch(BG_COLOR_PALETTE[1]);
+      expect(colorArray[0]).toMatch(COURSE_COLORS[0]);
+      expect(colorArray[1]).toMatch(COURSE_COLORS[1]);
     });
   });
 });
@@ -426,5 +431,91 @@ describe("parseClassInput() and generateSchedule()", () => {
         { courseKey: "PE019IU", classKey: "PE019IU10" },
       ],
     ] as ClassID[][]);
+  });
+});
+
+describe("generateSchedule() edge cases", () => {
+  const makeCourse = (
+    courseID: string,
+    classes: Partial<ClassObject>[]
+  ): [string, CourseObject] => [
+    courseID,
+    {
+      id: courseID,
+      name: courseID,
+      classesMap: new Map(
+        classes.map((classFields, index) => {
+          const id = courseID + index;
+          return [
+            id,
+            {
+              id,
+              courseID,
+              courseName: courseID,
+              date: ["Mon"],
+              startPeriod: [1],
+              periodsCount: [3],
+              location: ["-"],
+              lecturer: ["-"],
+              isActive: true,
+              ...classFields,
+            } as ClassObject,
+          ];
+        })
+      ),
+    },
+  ];
+
+  it("should allow the same slot in different parts of the semester", () => {
+    const coursesMap: CoursesMap = new Map([
+      makeCourse("LAB", [{ dateRanges: ["07/03/2022--15/05/2022"] }]),
+      makeCourse("THEORY", [{ dateRanges: ["17/05/2022--05/06/2022"] }]),
+    ]);
+    expect(generateSchedule(coursesMap, false, 0).schedules.length).toBe(1);
+
+    coursesMap.get("THEORY")?.classesMap.forEach((classObject) => {
+      classObject.dateRanges = ["07/02/2022--05/06/2022"];
+    });
+    expect(generateSchedule(coursesMap, false, 0).schedules.length).toBe(0);
+  });
+
+  it("should not count Sunday classes against free days", () => {
+    const coursesMap: CoursesMap = new Map([
+      makeCourse("SUN", [{ date: ["Sun"] }]),
+    ]);
+    expect(generateSchedule(coursesMap, false, 1).schedules.length).toBe(1);
+    expect(generateSchedule(coursesMap, false, 6).schedules.length).toBe(1);
+
+    const busyWeek: CoursesMap = new Map([
+      makeCourse("WEEK", [
+        {
+          date: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          startPeriod: [1, 1, 1, 1, 1, 1],
+          periodsCount: [3, 3, 3, 3, 3, 3],
+        },
+      ]),
+    ]);
+    expect(generateSchedule(busyWeek, false, 1).schedules.length).toBe(0);
+  });
+
+  it("should stop at the maximum number of schedules", () => {
+    const manyClasses = Array.from({ length: 10 }, (_, index) => ({
+      date: [(["Mon", "Tue", "Wed", "Thu", "Fri"] as const)[index % 5]],
+      startPeriod: [index < 5 ? 1 : 7],
+    })) as Partial<ClassObject>[];
+    const coursesMap: CoursesMap = new Map([
+      makeCourse("A", manyClasses),
+      makeCourse("B", manyClasses),
+      makeCourse("C", manyClasses),
+    ]);
+
+    const full = generateSchedule(coursesMap, false, 0);
+    expect(full.isTruncated).toBe(false);
+    expect(full.schedules.length).toBe(10 * 9 * 8);
+
+    const capped = generateSchedule(coursesMap, false, 0, 100);
+    expect(capped.isTruncated).toBe(true);
+    expect(capped.schedules.length).toBe(100);
+    expect(capped.schedules).toStrictEqual(full.schedules.slice(0, 100));
   });
 });

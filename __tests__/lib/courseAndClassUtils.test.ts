@@ -9,6 +9,9 @@ import {
   toggleClassState,
   toggleCourseState,
   getActiveCourses,
+  mergeCourses,
+  isClassFull,
+  setDefaultClassStates,
 } from "lib/courseAndClassUtils";
 import { _initializeCourseMap } from "__tests__/utilities/initializeCourseMap.setup";
 
@@ -322,6 +325,131 @@ describe("Course and Class utilities", () => {
       expect(toggleAllState(coursesMap)).toBe(true);
       expect(getActiveClasses(courseObjectC1).size).toEqual(2);
       expect(getActiveClasses(courseObjectC2).size).toEqual(2);
+    });
+  });
+
+  describe("mergeCourses()", () => {
+    it("should add new classes to an existing course instead of replacing it", () => {
+      const C201 = coursesMap.get("C2")?.classesMap.get("C201");
+      if (!C201) throw Error("Missing class in courseMap");
+      const newCoursesMap: CoursesMap = new Map([
+        [
+          "C2",
+          {
+            id: "C2",
+            name: "Course2",
+            classesMap: new Map([
+              ["C203", { ...C201, id: "C203", isActive: false }],
+              ["C201", { ...C201, location: ["NEW"], isActive: false }],
+            ]),
+          },
+        ],
+      ]);
+
+      const merged = mergeCourses(coursesMap, newCoursesMap);
+      const classesMap = merged.get("C2")?.classesMap;
+
+      expect(merged.size).toEqual(coursesMap.size);
+      expect(Array.from(classesMap?.keys() ?? [])).toEqual([
+        "C201",
+        "C202",
+        "C203",
+      ]);
+      // Re-pasted class is updated but keeps its checked state
+      expect(classesMap?.get("C201")?.location).toEqual(["NEW"]);
+      expect(classesMap?.get("C201")?.isActive).toBe(true);
+      expect(classesMap?.get("C203")?.isActive).toBe(false);
+      // Previous map is untouched
+      expect(coursesMap.get("C2")?.classesMap.has("C203")).toBe(false);
+    });
+
+    it("should uncheck a re-pasted class that has become full", () => {
+      const C201 = coursesMap.get("C2")?.classesMap.get("C201");
+      if (!C201) throw Error("Missing class in courseMap");
+      C201.remaining = "5";
+      const newCoursesMap: CoursesMap = new Map([
+        [
+          "C2",
+          {
+            id: "C2",
+            name: "Course2",
+            classesMap: new Map([
+              ["C201", { ...C201, remaining: "Hết", isActive: false }],
+            ]),
+          },
+        ],
+      ]);
+
+      const merged = mergeCourses(coursesMap, newCoursesMap);
+      expect(merged.get("C2")?.classesMap.get("C201")?.isActive).toBe(false);
+    });
+  });
+
+  describe("full classes", () => {
+    const fillClass = (classKey: string, remaining: string) => {
+      const courseObject = coursesMap.get(classKey.slice(0, 2));
+      const classObject = courseObject?.classesMap.get(classKey);
+      if (!classObject) throw Error("Missing class in courseMap");
+      classObject.remaining = remaining;
+      return classObject;
+    };
+
+    it("should detect full classes from the CL column", () => {
+      expect(isClassFull(fillClass("C201", "Hết"))).toBe(true);
+      expect(isClassFull(fillClass("C201", "0"))).toBe(true);
+      expect(isClassFull(fillClass("C201", "89"))).toBe(false);
+      expect(isClassFull(fillClass("C201", ""))).toBe(false);
+    });
+
+    it("should uncheck full classes by default", () => {
+      fillClass("C201", "Hết");
+      setDefaultClassStates(coursesMap);
+      expect(coursesMap.get("C2")?.classesMap.get("C201")?.isActive).toBe(
+        false
+      );
+      expect(coursesMap.get("C2")?.classesMap.get("C202")?.isActive).toBe(true);
+    });
+
+    it("should not check full classes when checking a whole course or all", () => {
+      const C201 = fillClass("C201", "Hết");
+      const courseObjectC2 = coursesMap.get("C2");
+      if (!courseObjectC2) throw Error("Missing course in courseMap");
+
+      toggleAllState(coursesMap, false);
+      expect(toggleCourseState(coursesMap, courseObjectC2)).toBe(true);
+      expect(C201.isActive).toBe(false);
+      expect(getCourseState(courseObjectC2)).toBe(true);
+
+      toggleAllState(coursesMap, false);
+      expect(toggleAllState(coursesMap)).toBe(true);
+      expect(C201.isActive).toBe(false);
+      expect(getAllState(coursesMap)).toBe(true);
+
+      // Unchecking still unchecks a manually checked full class
+      toggleClassState(coursesMap, C201, true);
+      toggleCourseState(coursesMap, courseObjectC2, false);
+      expect(C201.isActive).toBe(false);
+    });
+
+    it("should check full classes when the whole course is full", () => {
+      const C201 = fillClass("C201", "Hết");
+      const C202 = fillClass("C202", "0");
+      const courseObjectC2 = coursesMap.get("C2");
+      if (!courseObjectC2) throw Error("Missing course in courseMap");
+
+      toggleCourseState(coursesMap, courseObjectC2, false);
+      toggleCourseState(coursesMap, courseObjectC2, true);
+      expect(C201.isActive && C202.isActive).toBe(true);
+    });
+
+    it("should uncheck a partially checked course when asked to", () => {
+      const courseObjectC2 = coursesMap.get("C2");
+      const C201 = coursesMap.get("C2")?.classesMap.get("C201");
+      if (!courseObjectC2 || !C201) throw Error("Missing course in courseMap");
+      toggleClassState(coursesMap, C201, false);
+
+      expect(toggleCourseState(coursesMap, courseObjectC2, false)).toBe(false);
+      expect(getActiveClasses(courseObjectC2).size).toEqual(0);
     });
   });
 });

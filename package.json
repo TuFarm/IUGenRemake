@@ -10,9 +10,12 @@
     "format": "prettier --write ./components/**/* ./lib/**/* ./pages/**/* ./__tests__/**/* ./styles/**/*"
   },
   "dependencies": {
+    "@fontsource/barlow-semi-condensed": "5.0.8",
+    "@fontsource/be-vietnam-pro": "5.0.8",
     "@headlessui/react": "^1.6.6",
     "@heroicons/react": "^2.0.4",
     "@hookform/error-message": "^2.0.0",
+    "html-to-image": "1.11.11",
     "jest-environment-jsdom": "^29.0.0",
     "nanoid": "^3.3.1",
     "next": "^12.2.5",

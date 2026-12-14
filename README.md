@@ -1,6 +1,13 @@
-<p align="center">
-    <img src="public/GithubCover.png" alt="IUGen Banner and Logo">
-</p>
+# IUHaha
+
+IUHaha is a remake of [IUGen 2](https://github.com/Khoa-bit/IUGen2) by Nguyễn Anh Khoa (with Hồ Nguyễn Phương Anh), maintained by TuFarm. Paste the course table copied from Edusoft and see every timetable without clashes.
+
+- Reads the current Edusoft layout, including full classes (CL "Hết", unchecked by default) and exam-only EX groups (skipped).
+- Shows the same columns as Edusoft, in Vietnamese or English.
+- Compares class date ranges (TG học), so half-semester classes in the same slot don't clash.
+- Exports the chosen timetable as a PNG image, an .ics calendar, print/PDF, or a .json file you can import again in the add-drop week, when lecturers are revealed.
+
+The sections below are the original IUGen story.
 
 ---
 
