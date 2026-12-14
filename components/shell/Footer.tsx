@@ -20,7 +20,7 @@ const Footer = () => {
     <footer className="print-hide border-t border-hairline-strong bg-paper-raised">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-8 text-sm text-ink-soft sm:px-7 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xl space-y-1.5">
-          <Wordmark className="text-enamel [&>span]:text-signal-deep" />
+          <Wordmark className="text-enamel [&>span>span]:text-signal-deep" />
           <p>{t("footer.credit")}</p>
           <p>{t("footer.remake")}</p>
           <p className="text-ink-faint">{t("footer.disclaimer")}</p>

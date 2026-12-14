@@ -19,11 +19,66 @@ const LANGS: Lang[] = ["vi", "en"];
 const toolClass =
   "inline-flex h-9 items-center gap-1.5 border border-enamel-soft px-3 text-sm font-medium text-white transition-colors hover:border-enamel-frost hover:bg-enamel-deep disabled:cursor-not-allowed disabled:opacity-50";
 
-export const Wordmark = ({ className = "" }: { className?: string }) => (
+// The favicon: a calendar page whose class blocks make a smiling face.
+// On the indigo header it gets a white rim so it doesn't melt into the bar.
+export const LogoMark = ({
+  onDark = false,
+  className = "",
+}: {
+  onDark?: boolean;
+  className?: string;
+}) => (
+  <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+    <rect
+      x="4"
+      y="9"
+      width="56"
+      height="51"
+      rx="11"
+      fill="#2E3192"
+      stroke={onDark ? "#ffffff" : "none"}
+      strokeWidth="3"
+    />
+    <rect x="10" y="21" width="44" height="33" rx="6" fill="#ffffff" />
+    {[17, 40].map((x) => (
+      <rect
+        key={x}
+        x={x}
+        y="3"
+        width="7"
+        height="13"
+        rx="3.5"
+        fill="#29ABE2"
+        stroke="#2E3192"
+        strokeWidth="2"
+      />
+    ))}
+    <rect x="17" y="26" width="10" height="9" rx="2" fill="#29ABE2" />
+    <rect x="37" y="26" width="10" height="9" rx="2" fill="#29ABE2" />
+    <path
+      d="M20 41.5 Q32 52 44 41.5"
+      fill="none"
+      stroke="#2E3192"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const Wordmark = ({
+  onDark = false,
+  className = "",
+}: {
+  onDark?: boolean;
+  className?: string;
+}) => (
   <span
-    className={`font-cond text-[1.75rem] font-bold leading-none tracking-[0.01em] ${className}`}
+    className={`inline-flex items-center gap-2 font-cond text-[1.75rem] font-bold leading-none tracking-[0.01em] ${className}`}
   >
-    IU<span className="text-signal">Haha</span>
+    <LogoMark onDark={onDark} className="h-8 w-8 shrink-0" />
+    <span>
+      IU<span className="text-signal">Haha</span>
+    </span>
   </span>
 );
 
@@ -103,7 +158,7 @@ const Header = () => {
       <div className="mx-auto flex min-h-[56px] max-w-[1600px] items-center gap-x-4 px-4 sm:gap-x-8 sm:px-7">
         <Link href="/">
           <a aria-label="IUHaha" className="py-3">
-            <Wordmark />
+            <Wordmark onDark />
           </a>
         </Link>
         <nav className="flex gap-4 sm:gap-6" aria-label="IUHaha">

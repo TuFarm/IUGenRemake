@@ -24,8 +24,8 @@ interface WorkspaceFile {
 }
 
 export const DEFAULT_SETTINGS: ScheduleSettings = {
-  noAdjacent: true,
-  minFreeDays: 1,
+  noAdjacent: false,
+  minFreeDays: 0,
 };
 
 export type WorkspaceErrorCode = "notJson" | "notWorkspace" | "invalid";
