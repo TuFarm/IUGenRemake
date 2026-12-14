@@ -1,4 +1,4 @@
-export const CanonicalURL = "https://iugen.vercel.app";
+export const CanonicalURL = "https://iuhaha.tuantu.workers.dev";
 
 export type Browser = "firefox" | "chromium";
 
