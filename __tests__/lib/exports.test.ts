@@ -38,7 +38,11 @@ describe("serializeWorkspace() and parseWorkspace()", () => {
       { courseKey: "C1", classKey: "C10101" },
       { courseKey: "PE018IU", classKey: "PE018IU06" },
     ];
-    const settings = { noAdjacent: false, minFreeDays: 2 };
+    const settings = {
+      noAdjacent: false,
+      minFreeDays: 2,
+      avoidCampusMove: true,
+    };
 
     const workspace = parseWorkspace(
       serializeWorkspace({ coursesMap, selectedSchedule, settings })
@@ -47,6 +51,16 @@ describe("serializeWorkspace() and parseWorkspace()", () => {
     expect(workspace.coursesMap).toStrictEqual(coursesMap);
     expect(workspace.selectedSchedule).toStrictEqual(selectedSchedule);
     expect(workspace.settings).toStrictEqual(settings);
+  });
+
+  it("should load files saved before the campus move setting", () => {
+    const text = serializeWorkspace({
+      coursesMap,
+      selectedSchedule: null,
+      settings: DEFAULT_SETTINGS,
+    }).replace(/,\s*"avoidCampusMove": false/, "");
+    expect(text).not.toContain("avoidCampusMove");
+    expect(parseWorkspace(text).settings).toStrictEqual(DEFAULT_SETTINGS);
   });
 
   it("should drop selected classes that no longer exist", () => {

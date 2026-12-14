@@ -1,11 +1,13 @@
 import {
   CalendarDaysIcon,
   CheckIcon,
+  ExclamationTriangleIcon,
   FunnelIcon,
   PhotoIcon,
   PrinterIcon,
 } from "@heroicons/react/20/solid";
 import { useMemo, useRef, useState } from "react";
+import { findCampusMoves } from "lib/campus";
 import { datedFileName, downloadText, downloadUrl } from "lib/download";
 import { Message, useI18n } from "lib/i18n";
 import { scheduleToIcs } from "lib/ics";
@@ -25,7 +27,7 @@ function totalCredits(completeSchedule: CompleteSchedule) {
 }
 
 const ChosenBoard = () => {
-  const { t } = useI18n();
+  const { t, dayName } = useI18n();
   const {
     coursesMap,
     schedules,
@@ -64,6 +66,7 @@ const ChosenBoard = () => {
     );
   }
 
+  const campusMoves = findCampusMoves(completeSchedule);
   const isChosen = !!selectedSchedule;
   const credits = totalCredits(completeSchedule);
 
@@ -185,6 +188,45 @@ const ChosenBoard = () => {
           </button>
         </Tooltip>
       </div>
+      {campusMoves.length > 0 && (
+        <div
+          role="note"
+          className="print-hide mx-3 mt-3 flex items-start gap-2 border border-soldout bg-soldout-wash px-3 py-2 text-sm text-ink sm:mx-4"
+        >
+          <ExclamationTriangleIcon
+            className="mt-0.5 h-4 w-4 shrink-0 text-soldout"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="font-bold text-soldout">
+              {t("campus.title", { count: campusMoves.length })}
+            </p>
+            <ul className="mt-1 space-y-0.5">
+              {campusMoves.map(({ weekDate, from, to, breakMinutes }) => (
+                <li
+                  key={`${weekDate}-${from.classObject.id}-${from.end}-${to.classObject.id}-${to.start}`}
+                >
+                  {t("campus.move", {
+                    // "Thứ Ba", but "CN" stays as is.
+                    day:
+                      weekDate == "Sun"
+                        ? dayName(weekDate)
+                        : t("campus.weekday", { day: dayName(weekDate) }),
+                    end: from.end,
+                    fromRoom: from.location,
+                    fromCampus: t(`campus.${from.campus}`),
+                    start: to.start,
+                    toRoom: to.location,
+                    toCampus: t(`campus.${to.campus}`),
+                    minutes: breakMinutes,
+                  })}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1 text-ink-soft">{t("campus.hint")}</p>
+          </div>
+        </div>
+      )}
       <TimetableBoard completeSchedule={completeSchedule} heading={heading} />
       {isRendering && (
         <div

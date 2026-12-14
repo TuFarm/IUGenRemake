@@ -1,6 +1,11 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/20/solid";
 import { memo, useEffect, useMemo, useState } from "react";
 import { toBoardBlocks } from "lib/board";
+import { findCampusMoves } from "lib/campus";
 import { CoursesMap } from "lib/classInput";
 import { useI18n } from "lib/i18n";
 import {
@@ -40,13 +45,17 @@ const MiniBoard = memo(function MiniBoard({
     DISPLAY_PERIODS,
     getPeriodsToDisplay(completeSchedule)
   );
+  const hasCampusMove = findCampusMoves(completeSchedule).length > 0;
 
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-pressed={isSelected}
-      aria-label={t("options.pick", { number })}
+      aria-label={
+        t("options.pick", { number }) +
+        (hasCampusMove ? `. ${t("campus.optionBadge")}` : "")
+      }
       className={`group relative -mb-px -mr-px block border border-hairline-strong bg-white p-1.5 text-left ${
         isSelected
           ? "-outline-offset-[3px] z-10 outline outline-[3px] outline-signal"
@@ -60,6 +69,14 @@ const MiniBoard = memo(function MiniBoard({
       >
         #{String(number).padStart(2, "0")}
       </span>
+      {hasCampusMove && (
+        <span
+          title={t("campus.optionBadge")}
+          className="absolute right-1.5 top-1.5 text-soldout"
+        >
+          <ExclamationTriangleIcon className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      )}
       <span
         className="relative mt-1 block h-16 bg-paper"
         style={{
@@ -146,6 +163,22 @@ const OptionsPanel = () => {
                 }
               />
               {t("options.noAdjacent")}
+            </label>
+          </Tooltip>
+          <Tooltip text={t("tip.avoidCampusMove")}>
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded-none border-enamel/60 text-enamel focus:ring-signal focus:ring-offset-0"
+                checked={settings.avoidCampusMove}
+                onChange={(event) =>
+                  setSettings({
+                    ...settings,
+                    avoidCampusMove: event.currentTarget.checked,
+                  })
+                }
+              />
+              {t("options.avoidCampusMove")}
             </label>
           </Tooltip>
           <Tooltip text={t("tip.minFreeDays")} align="end">
