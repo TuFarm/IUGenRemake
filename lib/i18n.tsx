@@ -61,6 +61,8 @@ const vi = {
   "options.none":
     "Không có phương án nào thỏa điều kiện. Thử bỏ bớt điều kiện hoặc chọn thêm lớp.",
   "options.noneActive": "Chọn ít nhất một lớp để tạo thời khóa biểu.",
+  "options.overCredits":
+    "Các môn đang chọn có ít nhất {credits} tín chỉ, vượt giới hạn {max} tín chỉ một học kỳ của trường. Bỏ chọn bớt môn (ít nhất {over} tín chỉ) để xem các phương án.",
   "options.noAdjacent": "Không học liền 2 môn",
   "options.minFreeDays": "Ngày trống tối thiểu",
   "options.avoidCampusMove": "Tránh chạy cơ sở",
@@ -74,6 +76,7 @@ const vi = {
   "board.chosen": "Đã chọn",
   "board.notInOptions": "Không còn trong các phương án hiện tại",
   "board.credits": "{credits} tín chỉ",
+  "board.overCredits": "{credits} tín chỉ, vượt giới hạn {max}",
   "board.empty": "Chọn một phương án để xem thời khóa biểu ở đây.",
   "board.png": "Ảnh PNG",
   "board.ics": "Lịch .ics",
@@ -241,6 +244,8 @@ const en: Record<MessageKey, string> = {
   "options.none":
     "No timetable fits these rules. Relax a rule or check more classes.",
   "options.noneActive": "Check at least one class to generate timetables.",
+  "options.overCredits":
+    "The checked courses add up to at least {credits} credits, over IU's limit of {max} credits a semester. Uncheck some courses (at least {over} credits) to see timetables.",
   "options.noAdjacent": "No back-to-back classes",
   "options.minFreeDays": "Minimum free days",
   "options.avoidCampusMove": "Avoid campus moves",
@@ -254,6 +259,7 @@ const en: Record<MessageKey, string> = {
   "board.chosen": "Chosen",
   "board.notInOptions": "No longer among the current options",
   "board.credits": "{credits} credits",
+  "board.overCredits": "{credits} credits, over the {max} limit",
   "board.empty": "Choose an option to see its timetable here.",
   "board.png": "PNG image",
   "board.ics": "Calendar .ics",

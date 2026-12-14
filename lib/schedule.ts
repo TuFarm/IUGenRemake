@@ -173,25 +173,42 @@ function _isCampusMove(a: Session, b: Session) {
 // Stop early so many checked classes can't freeze the page.
 export const MAX_SCHEDULES = 2000;
 
+// IU allows at most 25 credits a semester.
+export const MAX_CREDITS = 25;
+
+const _credits = (classObject?: ClassObject) =>
+  Number(classObject?.credits) || 0;
+
 export function generateSchedule(
   coursesMap: CoursesMap,
   noAdjacent: boolean = true,
   minFreeDays: number = 1,
   maxSchedules: number = MAX_SCHEDULES,
-  avoidCampusMove: boolean = false
+  avoidCampusMove: boolean = false,
+  maxCredits: number = MAX_CREDITS
 ) {
   const courses: { courseKey: string; classKeys: string[] }[] = [];
+  // The fewest credits any timetable of the checked courses can have.
+  let minCredits = 0;
   coursesMap.forEach((courseObject, courseKey) => {
-    const classKeys = Array.from(getActiveClasses(courseObject).keys());
-    if (classKeys.length) courses.push({ courseKey, classKeys });
+    const activeClasses = getActiveClasses(courseObject);
+    const classKeys = Array.from(activeClasses.keys());
+    if (!classKeys.length) return;
+    courses.push({ courseKey, classKeys });
+    minCredits += Math.min(...Array.from(activeClasses.values()).map(_credits));
   });
   const hasAnyActive = courses.length > 0;
+  const isOverCredits = minCredits > maxCredits;
 
   // Depth-first from the last course, which keeps the order of the previous
   // breadth-first generator: the last course's classes vary the slowest.
   const schedules: Schedules = [];
   let isTruncated = false;
-  const search = (level: number, partialSchedule: Schedule) => {
+  const search = (
+    level: number,
+    partialSchedule: Schedule,
+    credits: number
+  ) => {
     if (level < 0) {
       if (schedules.length >= maxSchedules) isTruncated = true;
       else schedules.push(partialSchedule);
@@ -200,6 +217,9 @@ export function generateSchedule(
     const { courseKey, classKeys } = courses[level];
     for (const classKey of classKeys) {
       if (isTruncated) return;
+      const classCredits =
+        credits + _credits(coursesMap.get(courseKey)?.classesMap.get(classKey));
+      if (classCredits > maxCredits) continue;
       const schedule: Schedule = [{ courseKey, classKey }, ...partialSchedule];
       if (
         _checkClassCollision({
@@ -210,13 +230,13 @@ export function generateSchedule(
           avoidCampusMove,
         })
       ) {
-        search(level - 1, schedule);
+        search(level - 1, schedule, classCredits);
       }
     }
   };
-  if (hasAnyActive) search(courses.length - 1, []);
+  if (hasAnyActive && !isOverCredits) search(courses.length - 1, [], 0);
 
-  return { schedules, hasAnyActive, isTruncated };
+  return { schedules, hasAnyActive, isTruncated, isOverCredits, minCredits };
 }
 
 export function mapToCompleteSchedule(
