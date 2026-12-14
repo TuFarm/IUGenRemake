@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "iuhaha",
   "compatibility_date": "2026-12-01",
+  // Gives each `wrangler versions upload` its own preview link
+  "preview_urls": true,
   // Static site produced by `yarn export` (next build && next export)
   "assets": {
     "directory": "./out",
