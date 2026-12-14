@@ -12,6 +12,7 @@ import { CanonicalURL } from "../../lib/utils";
 interface Step {
   title: string;
   body: string;
+  image?: { src: string; alt: string };
 }
 
 const CONTENT: Record<
@@ -45,6 +46,10 @@ const CONTENT: Record<
       {
         title: "Bôi đen và copy",
         body: "Bôi đen từ ô Mã MHBĐ của dòng đầu tới ô TG học của dòng cuối, rồi nhấn Ctrl+C (Cmd+C trên Mac). Dính cả dòng tiêu đề cũng không sao.",
+        image: {
+          src: "/Guide_1.png",
+          alt: "Bảng môn học trên Edusoft đã được bôi đen từ ô Mã MHBĐ tới ô TG học",
+        },
       },
       {
         title: "Dán vào IUHaha",
@@ -104,6 +109,10 @@ const CONTENT: Record<
       {
         title: "Select and copy",
         body: "Select from the first row's course code to the last row's dates and press Ctrl+C (Cmd+C on a Mac). Including the header row is fine.",
+        image: {
+          src: "/Guide_1.png",
+          alt: "The Edusoft course table selected from the course code cell to the dates cell",
+        },
       },
       {
         title: "Paste into IUHaha",
@@ -192,6 +201,17 @@ const DocsIndex: NextPage = () => {
                   <p className="mt-1 max-w-[65ch] leading-relaxed text-ink-soft">
                     {step.body}
                   </p>
+                  {step.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={step.image.src}
+                      alt={step.image.alt}
+                      width={1255}
+                      height={602}
+                      loading="lazy"
+                      className="mt-3 h-auto w-full border border-hairline"
+                    />
+                  )}
                 </div>
               </li>
             ))}

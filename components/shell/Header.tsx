@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { ChangeEvent, ComponentType, SVGProps, useRef, useState } from "react";
 import { Lang, useI18n } from "lib/i18n";
+import Tooltip from "../Tooltip";
 import { usePlanner } from "../planner/PlannerProvider";
 
 const LANGS: Lang[] = ["vi", "en"];
@@ -28,6 +29,7 @@ export const Wordmark = ({ className = "" }: { className?: string }) => (
 
 interface Action {
   label: string;
+  tip: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
   onClick: () => void;
   disabled?: boolean;
@@ -52,17 +54,20 @@ const Header = () => {
     ? [
         {
           label: t("nav.import"),
+          tip: t("tip.import"),
           Icon: ArrowUpTrayIcon,
           onClick: () => fileInput.current?.click(),
         },
         {
           label: t("nav.save"),
+          tip: t("tip.save"),
           Icon: ArrowDownTrayIcon,
           onClick: exportWorkspace,
           disabled: !coursesMap.size,
         },
         {
           label: copied ? t("nav.copied") : t("nav.share"),
+          tip: t("tip.share"),
           Icon: copied ? CheckIcon : LinkIcon,
           disabled: !coursesMap.size,
           onClick: async () => {
@@ -118,39 +123,42 @@ const Header = () => {
 
         {/* Laptop: every action in the bar. */}
         <div className="ml-auto hidden items-center gap-2 py-2 sm:flex">
-          {actions.map(({ label, Icon, onClick, disabled }) => (
-            <button
-              key={label}
-              type="button"
-              className={toolClass}
-              onClick={onClick}
-              disabled={disabled}
-            >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <span aria-live="polite">{label}</span>
-            </button>
-          ))}
-          <div
-            role="group"
-            aria-label={t("nav.language")}
-            className="ml-1 flex h-9 border border-enamel-soft"
-          >
-            {LANGS.map((code) => (
+          {actions.map(({ label, tip, Icon, onClick, disabled }) => (
+            <Tooltip key={tip} text={tip}>
               <button
-                key={code}
                 type="button"
-                aria-pressed={lang == code}
-                onClick={() => setLang(code)}
-                className={`w-10 font-cond text-sm font-bold uppercase tracking-board transition-colors ${
-                  lang == code
-                    ? "bg-white text-enamel"
-                    : "text-enamel-frost hover:text-white"
-                }`}
+                className={toolClass}
+                onClick={onClick}
+                disabled={disabled}
               >
-                {code}
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span aria-live="polite">{label}</span>
               </button>
-            ))}
-          </div>
+            </Tooltip>
+          ))}
+          <Tooltip text={t("tip.language")} align="end" className="ml-1">
+            <div
+              role="group"
+              aria-label={t("nav.language")}
+              className="flex h-9 border border-enamel-soft"
+            >
+              {LANGS.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={lang == code}
+                  onClick={() => setLang(code)}
+                  className={`w-10 font-cond text-sm font-bold uppercase tracking-board transition-colors ${
+                    lang == code
+                      ? "bg-white text-enamel"
+                      : "text-enamel-frost hover:text-white"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+          </Tooltip>
         </div>
 
         {/* Phone: one row, the rest behind a menu. */}

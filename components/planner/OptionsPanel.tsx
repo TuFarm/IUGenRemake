@@ -8,6 +8,7 @@ import {
   Schedule,
   SERIAL_DATE,
 } from "lib/schedule";
+import Tooltip from "../Tooltip";
 import { sameSchedule, usePlanner } from "./PlannerProvider";
 import { getPeriodsToDisplay } from "./TimetableBoard";
 
@@ -128,39 +129,43 @@ const OptionsPanel = () => {
           })}
         </h2>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <label className="inline-flex items-center gap-2">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded-none border-enamel/60 text-enamel focus:ring-signal focus:ring-offset-0"
-              checked={settings.noAdjacent}
-              onChange={(event) =>
-                setSettings({
-                  ...settings,
-                  noAdjacent: event.currentTarget.checked,
-                })
-              }
-            />
-            {t("options.noAdjacent")}
-          </label>
-          <label className="inline-flex items-center gap-2">
-            {t("options.minFreeDays")}
-            <select
-              value={settings.minFreeDays}
-              onChange={(event) =>
-                setSettings({
-                  ...settings,
-                  minFreeDays: Number(event.currentTarget.value),
-                })
-              }
-              className="tabular rounded-none border-hairline-strong py-1 pl-2 pr-8 font-cond text-sm focus:border-enamel focus:ring-1 focus:ring-enamel"
-            >
-              {[0, 1, 2, 3, 4, 5, 6].map((days) => (
-                <option key={days} value={days}>
-                  {days}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Tooltip text={t("tip.noAdjacent")}>
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded-none border-enamel/60 text-enamel focus:ring-signal focus:ring-offset-0"
+                checked={settings.noAdjacent}
+                onChange={(event) =>
+                  setSettings({
+                    ...settings,
+                    noAdjacent: event.currentTarget.checked,
+                  })
+                }
+              />
+              {t("options.noAdjacent")}
+            </label>
+          </Tooltip>
+          <Tooltip text={t("tip.minFreeDays")} align="end">
+            <label className="inline-flex items-center gap-2">
+              {t("options.minFreeDays")}
+              <select
+                value={settings.minFreeDays}
+                onChange={(event) =>
+                  setSettings({
+                    ...settings,
+                    minFreeDays: Number(event.currentTarget.value),
+                  })
+                }
+                className="tabular rounded-none border-hairline-strong py-1 pl-2 pr-8 font-cond text-sm focus:border-enamel focus:ring-1 focus:ring-enamel"
+              >
+                {[0, 1, 2, 3, 4, 5, 6].map((days) => (
+                  <option key={days} value={days}>
+                    {days}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </Tooltip>
         </div>
       </div>
 

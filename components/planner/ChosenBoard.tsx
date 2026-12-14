@@ -11,6 +11,7 @@ import { Message, useI18n } from "lib/i18n";
 import { scheduleToIcs } from "lib/ics";
 import { CompleteSchedule, mapToCompleteSchedule } from "lib/schedule";
 import { sameSchedule, usePlanner } from "./PlannerProvider";
+import Tooltip from "../Tooltip";
 import TimetableBoard from "./TimetableBoard";
 
 const toolClass =
@@ -125,54 +126,64 @@ const ChosenBoard = () => {
     <section aria-label={t("board.title")} className="bg-board">
       <div className="print-hide flex flex-wrap items-center gap-1 px-3 pt-3 sm:px-4 sm:pt-4">
         {isChosen ? (
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white"
-            onClick={() => selectSchedule(null)}
-            title={t("board.release")}
-          >
-            <CheckIcon className="h-4 w-4" aria-hidden="true" />
-            {t("board.chosen")}
-          </button>
+          <Tooltip text={t("tip.release")} align="start">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white"
+              onClick={() => selectSchedule(null)}
+            >
+              <CheckIcon className="h-4 w-4" aria-hidden="true" />
+              {t("board.chosen")}
+            </button>
+          </Tooltip>
         ) : (
+          <Tooltip text={t("tip.choose")} align="start">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white hover:bg-enamel-deep"
+              onClick={() => selectSchedule(schedule)}
+            >
+              {t("board.choose")}
+            </button>
+          </Tooltip>
+        )}
+        <Tooltip text={t("tip.png")}>
           <button
             type="button"
-            className="inline-flex items-center gap-1 border border-board-button bg-board-button px-2 py-1.5 text-xs font-bold text-white hover:bg-enamel-deep"
-            onClick={() => selectSchedule(schedule)}
+            className={toolClass}
+            onClick={exportPng}
+            disabled={isRendering}
           >
-            {t("board.choose")}
+            <PhotoIcon className="h-4 w-4" aria-hidden="true" />
+            {t("board.png")}
           </button>
-        )}
-        <button
-          type="button"
-          className={toolClass}
-          onClick={exportPng}
-          disabled={isRendering}
-        >
-          <PhotoIcon className="h-4 w-4" aria-hidden="true" />
-          {t("board.png")}
-        </button>
-        <button type="button" className={toolClass} onClick={exportIcs}>
-          <CalendarDaysIcon className="h-4 w-4" aria-hidden="true" />
-          {t("board.ics")}
-        </button>
-        <button
-          type="button"
-          className={toolClass}
-          onClick={() => window.print()}
-        >
-          <PrinterIcon className="h-4 w-4" aria-hidden="true" />
-          {t("board.print")}
-        </button>
-        <button
-          type="button"
-          className={toolClass}
-          title={t("board.keepHint")}
-          onClick={() => keepOnly(schedule)}
-        >
-          <FunnelIcon className="h-4 w-4" aria-hidden="true" />
-          {t("board.keep")}
-        </button>
+        </Tooltip>
+        <Tooltip text={t("tip.ics")}>
+          <button type="button" className={toolClass} onClick={exportIcs}>
+            <CalendarDaysIcon className="h-4 w-4" aria-hidden="true" />
+            {t("board.ics")}
+          </button>
+        </Tooltip>
+        <Tooltip text={t("tip.print")}>
+          <button
+            type="button"
+            className={toolClass}
+            onClick={() => window.print()}
+          >
+            <PrinterIcon className="h-4 w-4" aria-hidden="true" />
+            {t("board.print")}
+          </button>
+        </Tooltip>
+        <Tooltip text={t("board.keepHint")} align="end">
+          <button
+            type="button"
+            className={toolClass}
+            onClick={() => keepOnly(schedule)}
+          >
+            <FunnelIcon className="h-4 w-4" aria-hidden="true" />
+            {t("board.keep")}
+          </button>
+        </Tooltip>
       </div>
       <TimetableBoard completeSchedule={completeSchedule} heading={heading} />
       {isRendering && (

@@ -112,13 +112,44 @@ const vi = {
 
   "footer.credit":
     "Dựa trên IUGen 2 của Nguyễn Anh Khoa, cùng Hồ Nguyễn Phương Anh.",
-  "footer.remake": "Bản làm lại IUHaha: TuFarm.",
+  "footer.remake": "Bản làm lại IUHaha: Phạm Hoàng Tuấn Tú.",
   "footer.disclaimer":
     "Không phải công cụ chính thức của Trường Đại học Quốc tế.",
   "footer.original": "IUGen 2 gốc",
   "footer.source": "Mã nguồn IUHaha",
   "footer.conduct": "Quy tắc ứng xử",
   "footer.license": "Giấy phép MIT",
+
+  "tip.import": "Mở tệp .json đã lưu trước đó để làm tiếp.",
+  "tip.save": "Tải mọi lớp, lựa chọn và bộ lọc về máy thành tệp .json.",
+  "tip.share": "Sao chép link chứa danh sách lớp để gửi cho bạn bè.",
+  "tip.language": "Đổi ngôn ngữ giao diện",
+  "tip.pasteSubmit":
+    "Thêm các lớp trong ô dán (phím tắt Ctrl+Enter). Dán vào ô trống thì lớp được thêm ngay.",
+  "tip.checkAll": "Chọn lại mọi lớp, trừ lớp đã hết chỗ.",
+  "tip.uncheckAll": "Bỏ chọn mọi lớp để tự chọn lại từ đầu.",
+  "tip.clear": "Xóa toàn bộ lớp đã dán. Bấm thêm lần nữa để xác nhận.",
+  "tip.toggleCourse":
+    "Chọn hoặc bỏ chọn mọi lớp của môn này. Chỉ lớp được chọn mới được xếp vào thời khóa biểu.",
+  "tip.col.classCode": "Mã lớp trên Edusoft.",
+  "tip.col.capacity": "Số sinh viên tối đa của lớp.",
+  "tip.col.remaining": "Số chỗ còn lại. Hết nghĩa là lớp đã đầy.",
+  "tip.col.day": "Thứ trong tuần của từng buổi học.",
+  "tip.col.start":
+    "Tiết bắt đầu của từng buổi. Giờ của các tiết có ở trang Hướng dẫn.",
+  "tip.col.lecturer": "Giảng viên thường chỉ hiện vào tuần add-drop.",
+  "tip.col.room": "Phòng học của từng buổi.",
+  "tip.noAdjacent":
+    "Bỏ các phương án có hai lớp học nối tiếp nhau không nghỉ trong cùng một ngày.",
+  "tip.minFreeDays":
+    "Số ngày từ Thứ Hai tới Thứ Bảy tối thiểu không có buổi học nào.",
+  "tip.choose":
+    "Chốt phương án này. Khi bạn đổi lớp hay bộ lọc, nó vẫn được giữ trên bảng.",
+  "tip.release": "Bấm để bỏ chốt phương án này.",
+  "tip.png": "Tải ảnh thời khóa biểu để lưu hoặc gửi bạn bè.",
+  "tip.ics":
+    "Tải tệp lịch để nhập vào Google Calendar, Outlook hay lịch điện thoại.",
+  "tip.print": "In thời khóa biểu, hoặc chọn Lưu thành PDF trong hộp thoại in.",
 
   "meta.description":
     "Dán bảng môn học từ Edusoft, xem mọi thời khóa biểu không trùng giờ và xuất ra ảnh, lịch hoặc tệp.",
@@ -247,12 +278,44 @@ const en: Record<MessageKey, string> = {
 
   "footer.credit":
     "Built on IUGen 2 by Nguyễn Anh Khoa, with Hồ Nguyễn Phương Anh.",
-  "footer.remake": "IUHaha remake by TuFarm.",
+  "footer.remake": "IUHaha remake by Phạm Hoàng Tuấn Tú.",
   "footer.disclaimer": "Not an official tool of International University.",
   "footer.original": "Original IUGen 2",
   "footer.source": "IUHaha source",
   "footer.conduct": "Code of conduct",
   "footer.license": "MIT License",
+
+  "tip.import": "Open a .json file you saved earlier to carry on.",
+  "tip.save": "Download all classes, choices and filters as a .json file.",
+  "tip.share": "Copy a link with your class list to send to friends.",
+  "tip.language": "Change the interface language",
+  "tip.pasteSubmit":
+    "Add the classes in the paste field (shortcut Ctrl+Enter). Pasting into an empty field adds them at once.",
+  "tip.checkAll": "Check every class again, except full ones.",
+  "tip.uncheckAll": "Uncheck every class to pick again from scratch.",
+  "tip.clear": "Remove every pasted class. Click again to confirm.",
+  "tip.toggleCourse":
+    "Check or uncheck every class of this course. Only checked classes go into timetables.",
+  "tip.col.classCode": "The class code on Edusoft.",
+  "tip.col.capacity": "The maximum number of students.",
+  "tip.col.remaining": "Seats left. Full means the class has no seats.",
+  "tip.col.day": "The weekday of each session.",
+  "tip.col.start":
+    "The first period of each session. Period times are on the Docs page.",
+  "tip.col.lecturer": "Lecturers usually appear only in add-drop week.",
+  "tip.col.room": "The room of each session.",
+  "tip.noAdjacent":
+    "Leave out timetables where two classes run back to back on the same day.",
+  "tip.minFreeDays":
+    "The minimum number of days from Monday to Saturday with no classes.",
+  "tip.choose":
+    "Pin this option. It stays on the board when you change classes or filters.",
+  "tip.release": "Click to unpin this option.",
+  "tip.png": "Download the timetable as an image to keep or share.",
+  "tip.ics":
+    "Download a calendar file for Google Calendar, Outlook or your phone.",
+  "tip.print":
+    "Print the timetable, or choose Save as PDF in the print dialog.",
 
   "meta.description":
     "Paste the course table from Edusoft, see every clash-free timetable and export it as an image, calendar or file.",

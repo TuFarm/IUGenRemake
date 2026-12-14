@@ -1,6 +1,7 @@
 import { ClipboardDocumentIcon } from "@heroicons/react/20/solid";
 import { ClipboardEvent, FormEvent, KeyboardEvent, useState } from "react";
 import { useI18n } from "lib/i18n";
+import Tooltip from "../Tooltip";
 import { usePlanner } from "./PlannerProvider";
 
 const PasteForm = () => {
@@ -56,13 +57,15 @@ const PasteForm = () => {
           aria-describedby="edusoft-hint"
           className="min-h-[3.25rem] flex-1 resize-y rounded-none border-hairline-strong bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-enamel focus:ring-1 focus:ring-enamel"
         />
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-2 bg-enamel px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-enamel-deep"
-        >
-          <ClipboardDocumentIcon className="h-4 w-4" aria-hidden="true" />
-          {t("paste.submit")}
-        </button>
+        <Tooltip text={t("tip.pasteSubmit")} align="end">
+          <button
+            type="submit"
+            className="inline-flex w-full items-center justify-center gap-2 bg-enamel px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-enamel-deep"
+          >
+            <ClipboardDocumentIcon className="h-4 w-4" aria-hidden="true" />
+            {t("paste.submit")}
+          </button>
+        </Tooltip>
       </div>
       <p id="edusoft-hint" className="mt-2 text-xs text-ink-faint">
         {t("paste.hint")}

@@ -7,18 +7,19 @@ import {
   isClassFull,
 } from "lib/courseAndClassUtils";
 import { MessageKey, useI18n } from "lib/i18n";
+import Tooltip from "../Tooltip";
 import { usePlanner } from "./PlannerProvider";
 
 // Only what matters for picking a class, as in the original IUGen, plus the
 // seats left; the course name sits on each course's header row.
-const COLUMNS: MessageKey[] = [
-  "col.classCode",
-  "col.capacity",
-  "col.remaining",
-  "col.day",
-  "col.start",
-  "col.lecturer",
-  "col.room",
+const COLUMNS: { key: MessageKey; tip: MessageKey }[] = [
+  { key: "col.classCode", tip: "tip.col.classCode" },
+  { key: "col.capacity", tip: "tip.col.capacity" },
+  { key: "col.remaining", tip: "tip.col.remaining" },
+  { key: "col.day", tip: "tip.col.day" },
+  { key: "col.start", tip: "tip.col.start" },
+  { key: "col.lecturer", tip: "tip.col.lecturer" },
+  { key: "col.room", tip: "tip.col.room" },
 ];
 
 const checkboxClass =
@@ -105,9 +106,11 @@ const ClassRow = ({ classObject }: { classObject: ClassObject }) => {
       <td className={cell}>{classObject.capacity || "—"}</td>
       <td className={cell}>
         {isFull ? (
-          <span className="inline-block border-[1.5px] border-soldout px-1 text-[0.8rem] font-bold uppercase leading-4 tracking-board text-soldout">
-            {t("classes.full")}
-          </span>
+          <Tooltip text={t("classes.fullHint")}>
+            <span className="inline-block border-[1.5px] border-soldout px-1 text-[0.8rem] font-bold uppercase leading-4 tracking-board text-soldout">
+              {t("classes.full")}
+            </span>
+          </Tooltip>
         ) : (
           classObject.remaining || "—"
         )}
@@ -146,12 +149,14 @@ const CourseRows = ({ courseObject }: { courseObject: CourseObject }) => {
     <tbody>
       <tr className="border-b border-hairline bg-paper-raised">
         <td className="py-2 pl-2 pr-1">
-          <Checkbox
-            checked={isChecked && activeCount > 0}
-            indeterminate={!isChecked && activeCount > 0}
-            label={t("classes.toggleCourse", { course: courseObject.id })}
-            onChange={() => toggleCourse(courseObject)}
-          />
+          <Tooltip text={t("tip.toggleCourse")} align="start">
+            <Checkbox
+              checked={isChecked && activeCount > 0}
+              indeterminate={!isChecked && activeCount > 0}
+              label={t("classes.toggleCourse", { course: courseObject.id })}
+              onChange={() => toggleCourse(courseObject)}
+            />
+          </Tooltip>
         </td>
         <th
           scope="rowgroup"
@@ -236,34 +241,42 @@ const ClassesTable = () => {
         </div>
         {coursesMap.size > 0 && (
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-            <button
-              type="button"
-              className="text-enamel hover:underline"
-              onClick={() => toggleAll(true)}
-            >
-              {t("classes.checkAll")}
-            </button>
-            <button
-              type="button"
-              className="text-enamel hover:underline"
-              onClick={() => toggleAll(false)}
-            >
-              {t("classes.uncheckAll")}
-            </button>
-            <button
-              type="button"
-              className={`hover:underline ${
-                confirmClear ? "font-bold text-ink underline" : "text-ink-soft"
-              }`}
-              onBlur={() => setConfirmClear(false)}
-              onClick={() => {
-                if (!confirmClear) return setConfirmClear(true);
-                clearAll();
-                setConfirmClear(false);
-              }}
-            >
-              {confirmClear ? `${t("classes.clear")}?` : t("classes.clear")}
-            </button>
+            <Tooltip text={t("tip.checkAll")}>
+              <button
+                type="button"
+                className="text-enamel hover:underline"
+                onClick={() => toggleAll(true)}
+              >
+                {t("classes.checkAll")}
+              </button>
+            </Tooltip>
+            <Tooltip text={t("tip.uncheckAll")}>
+              <button
+                type="button"
+                className="text-enamel hover:underline"
+                onClick={() => toggleAll(false)}
+              >
+                {t("classes.uncheckAll")}
+              </button>
+            </Tooltip>
+            <Tooltip text={t("tip.clear")} align="end">
+              <button
+                type="button"
+                className={`hover:underline ${
+                  confirmClear
+                    ? "font-bold text-ink underline"
+                    : "text-ink-soft"
+                }`}
+                onBlur={() => setConfirmClear(false)}
+                onClick={() => {
+                  if (!confirmClear) return setConfirmClear(true);
+                  clearAll();
+                  setConfirmClear(false);
+                }}
+              >
+                {confirmClear ? `${t("classes.clear")}?` : t("classes.clear")}
+              </button>
+            </Tooltip>
           </div>
         )}
       </div>
@@ -278,13 +291,23 @@ const ClassesTable = () => {
                 <th className="sticky top-0 z-10 w-7 bg-white pl-2">
                   <span className="sr-only">{t("classes.checkAll")}</span>
                 </th>
-                {COLUMNS.map((key) => (
+                {COLUMNS.map(({ key, tip }, index) => (
                   <th
                     key={key}
                     scope="col"
                     className="sticky top-0 z-10 bg-white px-2 py-2 text-center align-bottom text-sm font-bold leading-tight text-enamel shadow-[inset_0_-1px_0_#2E3192]"
                   >
-                    {t(key)}
+                    <Tooltip
+                      text={t(tip)}
+                      align={index == COLUMNS.length - 1 ? "end" : "center"}
+                    >
+                      <span
+                        tabIndex={0}
+                        className="cursor-help underline decoration-enamel-muted decoration-dotted underline-offset-4"
+                      >
+                        {t(key)}
+                      </span>
+                    </Tooltip>
                   </th>
                 ))}
                 <th className="sticky top-0 z-10 w-8 bg-white">
