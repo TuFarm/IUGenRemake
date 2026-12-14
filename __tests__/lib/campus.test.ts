@@ -51,7 +51,7 @@ describe("getCampus", () => {
     ["L201", "library"],
     ["C.410", "environment"],
     ["c.401", "environment"],
-    ["C401", undefined],
+    ["C401", "environment"],
     ["-", undefined],
     ["", undefined],
     ["Online", undefined],

@@ -93,7 +93,7 @@ const CONTENT: Record<
       {
         campus: "environment",
         name: "Viện Môi trường và Tài nguyên",
-        rooms: ["C.410"],
+        rooms: ["C.410", "C401"],
         body: "Phòng bắt đầu bằng C. Cách trường khoảng 2 km.",
       },
     ],
@@ -179,7 +179,7 @@ const CONTENT: Record<
       {
         campus: "environment",
         name: "Institute for Environment and Resources",
-        rooms: ["C.410"],
+        rooms: ["C.410", "C401"],
         body: "Rooms starting with C. About 2 km from campus.",
       },
     ],
